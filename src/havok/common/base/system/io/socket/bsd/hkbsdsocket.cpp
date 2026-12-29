@@ -59,8 +59,10 @@ bool* hkBsdSocket::isOk_00da2db0(bool* pOut)
     return pOut;
 }
 
-extern "C" int __stdcall FUN_00ee6d5c(int, int, int, int);
-extern "C" int __cdecl FUN_00ee6d50(void);
+// src: EXE 0x00ee6d5c
+extern "C" int __stdcall send(int, int, int, int);
+// src: EXE 0x00ee6d50
+extern "C" int __cdecl WSAGetLastError(void);
 
 // @fnv 0x00da2e60
 // src: HAVOK_SRC 0x00da2e60
@@ -71,10 +73,10 @@ int hkBsdSocket::write_00da2e60(int buf, int nbytes)
     int r;
     if (m_socket != -1)
     {
-        r = FUN_00ee6d5c(m_socket, buf, nbytes, 0);
+        r = send(m_socket, buf, nbytes, 0);
         if (r > 0 && r != -1)
             return r;
-        if (FUN_00ee6d50() != 0x2733)
+        if (WSAGetLastError() != 0x2733)
         {
             CloseSocket();
         }
@@ -82,7 +84,8 @@ int hkBsdSocket::write_00da2e60(int buf, int nbytes)
     return 0;
 }
 
-int __stdcall FUN_00ee6d4a(int, int, int);
+// src: EXE 0x00ee6d4a
+int __stdcall socket(int, int, int);
 
 // @fnv 0x00da2de0
 // src: HAVOK_LIB 0x00da2de0
@@ -92,19 +95,20 @@ __declspec(noinline) int hkBsdSocket::createSocket()
 {
     this->CloseSocket();
 
-    int result = FUN_00ee6d4a(2, 1, 0);
+    int result = socket(2, 1, 0);
     bool success = result == -1;
     m_socket = result;
     return success;
 }
 
-extern "C" int __stdcall FUN_00ee6d7a(int, int, int, int);
+// src: EXE 0x00ee6d7a
+extern "C" int __stdcall WSAAsyncSelect(int, int, int, int);
 // @fnv 0x00da2f90
 // src: HAVOK_LIB 0x00da2f90
 // pdb: hkBsdSocket::~hkBsdSocket | hkBsdSocket.obj | debug, object-file run extension, low
 bool hkBsdSocket::asyncSelect(int aiArg1, int aiArg2, int c)
 {
-    return FUN_00ee6d7a(m_socket, aiArg1, aiArg2, ((c & 3) | ((c & 0xc) << 2))) != 0;
+    return WSAAsyncSelect(m_socket, aiArg1, aiArg2, ((c & 3) | ((c & 0xc) << 2))) != 0;
 }
 
 // FUN_00ee6d9e: 6-byte 'jmp [IAT]' forwarder to WSOCK32 ordinal 21 (setsockopt, stdcall, 5 args).
@@ -118,8 +122,10 @@ int __stdcall setsockopt_0(unsigned int s, int level, int optname, const char* o
     return setsockopt(s, level, optname, optval, optlen);
 }
 
-extern "C" int __stdcall FUN_00ee6d56(int, void*, int, int);
-extern "C" int __cdecl FUN_00ee6d50(void);
+// src: EXE 0x00ee6d56
+extern "C" int __stdcall recv(int, void*, int, int);
+// src: EXE 0x00ee6d50
+extern "C" int __cdecl WSAGetLastError(void);
 
 // @fnv 0x00da2e10
 // pdb: hkBsdSocket::read | hkBsdSocket.obj | retail, vtable slot, high
@@ -128,12 +134,12 @@ int hkBsdSocket::Read(void* buf, int nbytes)
 {
     if (m_socket != -1)
     {
-        int res = FUN_00ee6d56(m_socket, buf, nbytes, 0);
+        int res = recv(m_socket, buf, nbytes, 0);
         if (res > 0 && res != -1)
         {
             return res;
         }
-        if (FUN_00ee6d50() != 0x2733)
+        if (WSAGetLastError() != 0x2733)
         {
             CloseSocket();
         }
@@ -178,9 +184,10 @@ __declspec(noinline) void hkStringBuf::Writer_MemberWriteFlags_dtor() throw()
     m_string.m_iCapacityState = 0x80000000;
 }
 
-extern "C" int __stdcall FUN_00ee6d80(unsigned int s, long lCmd, unsigned long* pulArg);
+// src: EXE 0x00ee6d80
+extern "C" int __stdcall ioctlsocket(unsigned int s, long lCmd, unsigned long* pulArg);
 
-// Sets the socket to non-blocking mode via FUN_00ee6d80 and returns whether the call succeeded.
+// Sets the socket to non-blocking mode via ioctlsocket and returns whether the call succeeded.
 // @fnv 0x00da2fc0
 // pdb: hkBsdSocket::hkBsdSocket | hkBsdSocket.obj | debug, object-file run extension, low
 // pdb params: s
@@ -191,7 +198,7 @@ bool hkBsdSocket::SetNonBlocking(bool blocking)
 
     ulNonBlocking = (*pBlocking == 0);
 
-    int result = FUN_00ee6d80(m_socket, 0x8004667e, const_cast<unsigned long*>(&ulNonBlocking));
+    int result = ioctlsocket(m_socket, 0x8004667e, const_cast<unsigned long*>(&ulNonBlocking));
 
     return !!result;
 }
@@ -203,7 +210,7 @@ int __stdcall WSAStartup_0(unsigned short, void*);
 
 extern hkError* DAT_01268360;
 
-// When the flag is clear, calls FUN_00ee6d86 with 0x202, reports failure, and sets the flag.
+// When the flag is clear, calls WSAStartup_0 with 0x202, reports failure, and sets the flag.
 // @fnv 0x00da2ff0
 // src: XBOX_RETAIL_PDB 0x00da2ff0
 // pdb: hkBsdNetworkInit | hkBsdSocket.obj | retail, string-set bridge, high
@@ -233,11 +240,16 @@ void hkBsdNetworkInit()
 
 extern "C" void __cdecl hkString_memSet(void*, int, unsigned int);
 extern "C" void __cdecl hkString_memCpy(void*, const void*, unsigned int);
-extern "C" int __stdcall FUN_00ee6d74(int);
-extern "C" int __stdcall FUN_00ee6d6e(const char*);
-extern "C" int __stdcall FUN_00ee6d68(const char*);
-extern "C" int __stdcall FUN_00ee6d62(int, void*, int);
-extern "C" int __cdecl FUN_00ee6d50(void);
+// src: EXE 0x00ee6d74
+extern "C" int __stdcall htons(int);
+// src: EXE 0x00ee6d6e
+extern "C" int __stdcall inet_addr(const char*);
+// src: EXE 0x00ee6d68
+extern "C" int __stdcall gethostbyname(const char*);
+// src: EXE 0x00ee6d62
+extern "C" int __stdcall connect(int, void*, int);
+// src: EXE 0x00ee6d50
+extern "C" int __cdecl WSAGetLastError(void);
 
 // src: HAVOK_LIB 0x00da2eb0
 static __declspec(noinline) bool* hkIsDigit(int c, bool* out)
@@ -270,15 +282,15 @@ int hkBsdSocket::connect(const char* servername, int portNumber)
     sockaddr_in& target = *reinterpret_cast<sockaddr_in*>(targetStorage);
     hkString_memSet(&target, 0, sizeof(target));
     target.sin_family = 2;
-    target.sin_port = (unsigned short)FUN_00ee6d74(portNumber);
+    target.sin_port = (unsigned short)htons(portNumber);
 
     if (*hkIsDigit(servername[0], (bool*)&portNumber))
     {
-        target.sin_addr.S_un.S_addr = FUN_00ee6d6e(servername);
+        target.sin_addr.S_un.S_addr = inet_addr(servername);
     }
     else
     {
-        HostEntry* pHostEntry = (HostEntry*)FUN_00ee6d68(servername);
+        HostEntry* pHostEntry = (HostEntry*)gethostbyname(servername);
         if (!pHostEntry)
             return 1;
         hkString_memCpy(&target.sin_addr.S_un.S_addr, pHostEntry->addresses[0], pHostEntry->address_length);
@@ -286,10 +298,10 @@ int hkBsdSocket::connect(const char* servername, int portNumber)
 
     if (m_socket == -1 && createSocket())
         return 1;
-    int iResult = FUN_00ee6d62(m_socket, &target, sizeof(target));
+    int iResult = ::connect(m_socket, &target, sizeof(target));
     if (iResult != -1)
         goto success;
-    if (FUN_00ee6d50() == 0x2733)
+    if (WSAGetLastError() == 0x2733)
         goto success;
     CloseSocket();
     return 1;
@@ -297,7 +309,8 @@ success:
     return 0;
 }
 
-unsigned short __stdcall FUN_00ee6d74(unsigned short usHostShort);
+// src: EXE 0x00ee6d74
+unsigned short __stdcall htons(unsigned short usHostShort);
 int __stdcall bind_0(unsigned int s, const void* pvName, int iNameLen);
 int __stdcall listen_0(unsigned int s, int iBacklog);
 int __stdcall gethostname_0(char* pcName, int iNameLen);
@@ -326,7 +339,7 @@ int hkBsdSocket::listen_00da30d0(int port) throw()
     sockaddr_in& kName = *reinterpret_cast<sockaddr_in*>(nameStorage);
     kName.sin_family = 2;
     kName.sin_addr.S_un.S_addr = 0;
-    kName.sin_port = FUN_00ee6d74((unsigned short)port);
+    kName.sin_port = htons((unsigned short)port);
 
     int iOn = 1;
     setsockopt_0(m_socket, 0xffff, 4, (const void*)&iOn, sizeof(int));
