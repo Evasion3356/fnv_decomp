@@ -195,7 +195,9 @@ list of entries in the executable that are not functions.
 - It is a reference: readable C++ that shows how the game works, and that reproduces the original machine code.
 - It is not a port, a source port or a replacement executable. Building it gives you object files to compare, not a
   game.
-- It does not contain, and will not accept, tools or instructions for getting around the game's copy protection.
+- It does not contain, and will not accept, tools or instructions for playing the game without owning it. The one tool
+  that touches the Steam wrapper, `tools/dump_image.py`, reads the code of your own licensed copy from memory after
+  Steam has started it, only to have something to compare against.
 - It does not contain any part of the game's executable or data files. Addresses, function sizes and a few SHA-256
   fingerprints are the only facts about the executable in this repository.
 
@@ -211,8 +213,9 @@ what the code appears to do and can be wrong; the machine code is the authority.
 1. **The game.** A legally owned copy of FNV for PC, version 1.4.0.525 (on Steam, app 22380, base game
    or Ultimate Edition).
 2. **The plain executable of that version, from your own copy.** The comparison reads the original machine code. The
-   Steam file as installed does not work: its code is encrypted on disk. This repository does not supply the
-   executable, any part of it, or any way to produce it. Never share yours.
+   Steam file as installed does not work: its code is encrypted on disk. `tools/dump_image.py` makes the plain file from
+   your own copy; see "The plain executable" below. This repository does not supply the executable or any part of it.
+   Never share yours.
 3. **Python 3.10 or newer.**
 4. **Microsoft's compilers**, from Microsoft's own downloads (none are included here):
    - Visual C++ 2008 Express Edition with SP1 (cl 15.00.30729.01): almost every unit.
@@ -222,6 +225,19 @@ what the code appears to do and can be wrong; the machine code is the authority.
      units marked `"compiler": "vc8"`.
 
    On Windows, install them. On Linux and macOS they run under Wine; see "Compilers without Windows" below.
+
+## The plain executable
+
+With Steam running and signed in, on Windows:
+
+    python tools/dump_image.py --exe "C:\path\to\Fallout New Vegas\FalloutNV.exe" --out plain.exe
+
+This starts the game, copies its code from memory once Steam has let it run, closes it, and checks the result against
+`build/image_check.json`. `--exe` has to be the file Steam installed: if you used the 4GB patch, give the backup it made
+(`FalloutNV_backup.exe`). The game has to run without NVSE.
+
+On Linux, start the game yourself and add `--pid <process id>`. On any system, `--dmp <file>` reads a full memory dump
+of the running game instead (`procdump -ma`, or `.dump /ma` in WinDbg).
 
 ## Build and compare
 
