@@ -62,22 +62,25 @@ struct AudioPlaybackHandle
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x007c0800
-// src: COMMUNITY 0x007c0800
-int SlotMachineMenu::GetMenuID_007c0800()
+// src: XBOX_RETAIL_PDB 0x007c0800 (was COMMUNITY)
+// pdb: SlotMachineMenu::GetClass | SlotMachineMenu.obj | retail, function body compared, high
+int SlotMachineMenu::SlotMachineMenu_GetClass()
 {
     return 0x438;
 }
 
 // @fnv 0x007c1440
-// src: COMMUNITY 0x007c1440
-int __cdecl SlotMachineMenu_GetMenuID_0()
+// src: XBOX_DEBUG_PDB 0x007c1440 (was COMMUNITY)
+// pdb: SlotMachineMenu::GetClassStatic | SlotMachineMenu.obj | debug, function body compared, high
+int __cdecl SlotMachineMenu_GetClassStatic()
 {
     return 0x438;
 }
 
 // @fnv 0x007c1450
-// src: GUESS 0x007c1450 (confidence: high)
-char SlotMachineMenu::HasAllTenTiles()
+// src: XBOX_DEBUG_PDB 0x007c1450
+// pdb: SlotMachineMenu::IsWellFormedMenu | SlotMachineMenu.obj | debug, function body compared, high
+char SlotMachineMenu::IsWellFormedMenu()
 {
     for (int i = 0; i < 10; ++i)
     {
@@ -88,7 +91,9 @@ char SlotMachineMenu::HasAllTenTiles()
 }
 
 // @fnv 0x007c0810
-void SlotMachineMenu::SetTile(int aiIndex, Tile* tile)
+// src: XBOX_RETAIL_PDB 0x007c0810
+// pdb: SlotMachineMenu::AttachTileByID | SlotMachineMenu.obj | retail, function body compared, high
+void SlotMachineMenu::AttachTileByID(int aiIndex, Tile* tile)
 {
     if (aiIndex >= 0 && aiIndex < 10)
     {
@@ -97,7 +102,8 @@ void SlotMachineMenu::SetTile(int aiIndex, Tile* tile)
 }
 
 // @fnv 0x007c5760
-// src: COMMUNITY 0x007c5760
+// src: XBOX_RETAIL_PDB 0x007c5760 (was COMMUNITY)
+// pdb: SlotMachineMenu::InterpretSpin | SlotMachineMenu.obj | retail, function body compared, high
 int SlotMachineMenu::InterpretSpin()
 {
     int wildcount = 0;
@@ -138,7 +144,9 @@ extern int* DAT_011da9a8;
 extern char* DAT_011da9ac;
 
 // @fnv 0x007c5e60
-void SlotMachineMenu::UpdateTileText()
+// src: XBOX_RETAIL_PDB 0x007c5e60
+// pdb: SlotMachineMenu::UpdateEarningsString | SlotMachineMenu.obj | retail, function body compared, high
+void SlotMachineMenu::UpdateEarningsString()
 {
     char tstring[260];
     int ilen;
@@ -397,7 +405,7 @@ void SlotMachineMenu::Prepare3DElements()
     }
     NiUpdateData _upd2(0.0f, false, 0);
     ((GObjW7*)(void*)&g_011da9fc)->Modelloader_GetReferencedThis()->NiAVObject_Update(_upd2);
-    ((GO&)g_011da9d0) = BlackJackMenu_SetupCamera();
+    ((GO&)g_011da9d0) = BlackJackMenu_Create3DCamera();
     FUN_00450b80(1)->Vf55(((GObjW7*)(void*)&g_011da9fc)->Modelloader_GetReferencedThis(), 1);
     float fTemp0 = ((GObjW7*)(void*)&g_011da9fc)->Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound()->FUN_0084d030() * 3.0;
     FUN_00450b80(1)->FUN_00b5ca70(((GObjW7*)(void*)&g_011da9fc)->Modelloader_GetReferencedThis(), fTemp0);
@@ -408,10 +416,10 @@ void SlotMachineMenu::Prepare3DElements()
 int __cdecl FUN_00944460(int, int);
 
 // @fnv 0x007c56e0
-// src: GUESS 0x007c56e0 (confidence: medium)
-// pdb: SlotMachineMenu::SpinReels | SlotMachineMenu.obj | retail, object-file run extension, low
+// src: XBOX_RETAIL_PDB 0x007c56e0
+// pdb: SlotMachineMenu::SpinReels | SlotMachineMenu.obj | retail, function body compared, high
 // pdb locals: i
-void SlotMachineMenu::SelectSpinResults()
+int SlotMachineMenu::SpinReels()
 {
     for (int i = 0; i < 3; ++i)
     {
@@ -419,7 +427,7 @@ void SlotMachineMenu::SelectSpinResults()
         currentResults[i] = sourceValues[FUN_00944460(0, valueCount * 2 - 1)];
     }
 
-    InterpretSpin();
+    return InterpretSpin();
 }
 
 extern PlayerCharacter* g_thePlayer;
@@ -752,7 +760,7 @@ void __cdecl Warning_005b5e40(const char*);
 int __cdecl BSstrlen(const char*);
 GameTile* __cdecl Tile_GetTileByName(GameTile*, const char*);
 float __stdcall FUN_00a01530(int);
-void __cdecl SlotMachineMenu_SetShouldExit();
+void __cdecl SlotMachineMenu_Close();
 extern Player* DAT_011dea3c;
 extern SlotMachineMenu* DAT_011da9a4;
 extern int DAT_011a0828;
@@ -861,10 +869,10 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
         delete oldMenu;
     GameTile* manager = tile->CombatController_GetCombatState(DAT_01076670)->Tile_ReadFile();
     DAT_011da9a4 = manager->Tile_GetMenu();
-    if (DAT_011da9a4 && DAT_011da9a4->GetClass() == SlotMachineMenu_GetMenuID_0() && DAT_011da9ac)
+    if (DAT_011da9a4 && DAT_011da9a4->GetClass() == SlotMachineMenu_GetClassStatic() && DAT_011da9ac)
     {
         DAT_011da9a4->FUN_00a1dc70((TileMenu*)manager, false);
-        if (!(unsigned char)DAT_011da9a4->HasAllTenTiles())
+        if (!(unsigned char)DAT_011da9a4->IsWellFormedMenu())
         {
             Warning_005b5e40(DAT_01076618);
             return 0;
@@ -889,7 +897,7 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
             _sprintf_s(label, 64, DAT_010765f0, ((Casino*)DAT_011da9ac)->GetName());
         DAT_011da9a4->tilea8->Tile_Set_00a01350(DAT_011da99c, label, true);
         Tile_GetTileByName((GameTile*)DAT_011da9a4->tilea8, DAT_010765d8)->FUN_00700320(0xfa3, 0);
-        DAT_011da9a4->UpdateTileText();
+        DAT_011da9a4->UpdateEarningsString();
         DAT_011da9a4->tileac->Tile_Set_00a01350(0xfc4, DAT_011d2fd0.FUN_00403df0(), true);
         DAT_011da9a4->tileb0->Tile_Set_00a01350(0xfc4, DAT_011d3354.FUN_00403df0(), true);
         DAT_011da9a4->tileb4->Tile_Set_00a01350(0xfc4, DAT_011d487c.FUN_00403df0(), true);
@@ -900,7 +908,7 @@ GameTile* __cdecl SlotMachineMenu_Create(char* casino, int wager, int mode, int 
             DAT_011da9a4->tilec0->Tile_Set_00a01350(0xfc4, DAT_011d33fc.FUN_00403df0(), true);
         if (!DAT_011da9a4->InitializeCasinoData())
         {
-            SlotMachineMenu_SetShouldExit();
+            SlotMachineMenu_Close();
             return 0;
         }
         DAT_011da9a4->Prepare3DElements();
@@ -1119,7 +1127,7 @@ unsigned char __cdecl IsMenuVisible(void* tile);
 const char* __cdecl GetItemName(int item);
 void __cdecl ShowMessage(const char* text, int a, const char* icon, InvItem* sound, float time, int b);
 void __cdecl FormatBuf(char* buf, unsigned int size, const char* fmt, ...);
-void __cdecl CloseSlots();
+void __cdecl SlotMachineMenu_Close();
 
 extern Timer DAT_011f6394;
 extern float DAT_011daa30;
@@ -1143,9 +1151,10 @@ extern GameSetting DAT_011d2424;
 }  // namespace fnv_007c2c70
 
 // @fnv 0x007c2c70
+// src: XBOX_RETAIL_PDB 0x007c2c70
 // pdb: SlotMachineMenu::DoIdle | SlotMachineMenu.obj | retail, unique string literal, high
 // pdb locals: ielaspedMillis, bisMenuOnTop, iDebugAxis, fxAxisRatio, i, pstring, tempcont, pScript, UpdateData4, UpdateData3, UpdateData1, UpdateData2, iWinningLevel, iMax, iCurrentWinnings, winnings, winmsg, strMessage
-void SlotMachineMenu::Update()
+void SlotMachineMenu::SlotMachineMenu_DoIdle()
 {
     using namespace fnv_007c2c70;
     int dt = 0;
@@ -1318,7 +1327,7 @@ void SlotMachineMenu::Update()
                 }
                 if (m_100)
                 {
-                    CloseSlots();
+                    SlotMachineMenu_Close();
                 }
                 else
                 {
@@ -1378,7 +1387,7 @@ void SlotMachineMenu::Update()
         break;
     case 2: {
         int won = 0;
-        m_result = SpinResult();
+        m_result = InterpretSpin();
         if (m_result == 6)
         {
             switch (m_e8)
@@ -1434,7 +1443,7 @@ void SlotMachineMenu::Update()
         ((MenuTile*)m_a4)->SetFloat(fnv_007c2c70::DAT_011da998, 1.0f);
         ((MenuTile*)m_a4)->SetInt(fnv_007c2c70::DAT_011da998, m_caps);
         DAT_011da9a8[1] += won;
-        UpdateReels();
+        UpdateEarningsString();
         if (m_result > 3)
         {
             char text[0x104];
@@ -1491,7 +1500,7 @@ void SlotMachineMenu::Update()
             FormatBuf(text3, 0x104, fnv_007c2c70::DAT_011d2424.GetStr());
             ShowMessage(text3, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_surprised.dds", 0, 2.0f, 0);
             GetAudioMgr()->GetHandle("UIPopUpMessageGeneral", 0x121, 0).Play();
-            CloseSlots();
+            SlotMachineMenu_Close();
         }
         break;
     }
@@ -1937,7 +1946,7 @@ struct Audio
     BSSoundHandle GetSoundByEditorID(const char*, unsigned int);
 };
 bool QueueUIMessage(const char*, int, const char*, const char*, float, bool);
-void SlotMachineMenu_SetShouldExit();
+void SlotMachineMenu_Close();
 int _sprintf_s(char*, unsigned int, const char*, ...);
 // @fnv 0x007c16b0
 // src: XBOX_RETAIL_PDB 0x007c16b0
@@ -2002,7 +2011,7 @@ bool SlotMachineMenu::SetupActiveReels()
             QueueUIMessage(message, 0, "Interface\\Icons\\Message Icons\\glow_message_vaultboy_surprised.dds", 0, 2.0f,
                            false);
             Audio::Get()->GetSoundByEditorID("UIPopUpMessageGeneral", 0x121).Play(false);
-            SlotMachineMenu_SetShouldExit();
+            SlotMachineMenu_Close();
             return false;
         }
     }
@@ -2085,13 +2094,12 @@ bool SlotMachineMenu::InitializeCasinoData()
 }
 
 #include <stdlib.h>
-// The shared declaration is void, but these original callers consume EAX.
-// One ECX argument preserves the ABI of this entry with no stack arguments.
-int __fastcall RandomizeSlotReels(SlotMachineMenu*);
 int __cdecl FUN_00944460(int, int);
 
 // @fnv 0x007c58f0
-bool SlotMachineMenu::AdjustReels(int a)
+// src: XBOX_RETAIL_PDB 0x007c58f0
+// pdb: SlotMachineMenu::ApplyLuck | SlotMachineMenu.obj | retail, function body compared, high
+bool SlotMachineMenu::ApplyLuck(int a)
 {
     int base = abs((iTolerance - 5) * 10);
     if (FUN_00944460(0, 100) + base > 100)
@@ -2104,10 +2112,10 @@ bool SlotMachineMenu::AdjustReels(int a)
             switch (a)
             {
             case 0:
-                while (RandomizeSlotReels(this) < a)
+                while (SpinReels() < a)
                 {
                 }
-                return AdjustReels(InterpretSpin());
+                return ApplyLuck(InterpretSpin());
                 break;
             case 2:
                 if (reels[0] == 12)
@@ -2251,7 +2259,7 @@ struct SlotsAudio
 };
 extern int DAT_011a0828, DAT_011a082c, DAT_011da998;
 extern SlotMachineMenu* DAT_011da9a4;
-void SlotMachineMenu_SetShouldExit();
+void SlotMachineMenu_Close();
 void FUN_004d5c60(int);
 int BSsprintf(char*, unsigned int, const char*, ...);
 SlotsAudio* BSAudio_QInstance();
@@ -2259,11 +2267,11 @@ SlotsAudio* BSAudio_QInstance();
 }  // namespace fnv_007c2460
 
 // @fnv 0x007c2460
-// src: XBOX_PDB 0x007c2460
+// src: XBOX_RETAIL_PDB 0x007c2460 (was XBOX_PDB)
 // pdb: SlotMachineMenu::DoClick | SlotMachineMenu.obj | retail, string-set bridge, high
 // pdb params: aiID, apTarget
 // pdb locals: iprevbet, audiosound
-void SlotMachineMenu::DoClick_007c2460(int aiID, void* apTarget)
+void SlotMachineMenu::SlotMachineMenu_DoClick(int aiID, void* apTarget)
 {
     using namespace fnv_007c2460;
     if (state == 6)
@@ -2271,14 +2279,14 @@ void SlotMachineMenu::DoClick_007c2460(int aiID, void* apTarget)
         switch (aiID)
         {
         case 8:
-            fnv_007c2460::SlotMachineMenu_SetShouldExit();
+            fnv_007c2460::SlotMachineMenu_Close();
             break;
         case 3:
             if (funds < bet)
                 break;
             soundIndex = 1;
-            result = RandomizeSlotReels(this);
-            won = AdjustReels(result);
+            result = SpinReels();
+            won = ApplyLuck(result);
             result = InterpretSpin();
             state = 1;
             fnv_007c2460::FUN_004d5c60(42);

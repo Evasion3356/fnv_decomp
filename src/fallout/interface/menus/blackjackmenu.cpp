@@ -37,25 +37,30 @@ public:
 
 struct FUN_007316f0_shell
 {
-    void ClearField();
+    void BlackJackMenu_ZeroFlags();
 };
 
 // @fnv 0x007316f0
-void FUN_007316f0_shell::ClearField()
+// src: XBOX_DEBUG_PDB 0x007316f0
+// pdb: BlackJackMenu::ZeroFlags | BlackJackMenu.obj | debug, function body compared, high
+void FUN_007316f0_shell::BlackJackMenu_ZeroFlags()
 {
     ((int*)this)[0xdb0 / 4] = 0;
 }
 
 // @fnv 0x00731790
-// src: COMMUNITY 0x00731790
-int __thiscall BlackJackMenu::GetMenuID_00731790()
+// src: XBOX_RETAIL_PDB 0x00731790 (was COMMUNITY)
+// pdb: BlackJackMenu::GetClass | BlackJackMenu.obj | retail, function body compared, high
+int __thiscall BlackJackMenu::BlackJackMenu_GetClass()
 {
     return 0x439;
 }
 
 // Stores apTile into the tile slot array at index aiID when aiID is in [0,10).
 // @fnv 0x007317a0
-void BlackJackMenu::SetTile(int aiID, Tile* apTile)
+// src: XBOX_RETAIL_PDB 0x007317a0
+// pdb: BlackJackMenu::AttachTileByID | BlackJackMenu.obj | retail, function body compared, high
+void BlackJackMenu::AttachTileByID(int aiID, Tile* apTile)
 {
     if (aiID >= 0 && aiID < 10)
     {
@@ -64,8 +69,9 @@ void BlackJackMenu::SetTile(int aiID, Tile* apTile)
 }
 
 // @fnv 0x00733f80
-// src: GUESS 0x00733f80 (confidence: high)
-int __cdecl Object_Return0x439()
+// src: XBOX_DEBUG_PDB 0x00733f80
+// pdb: BlackJackMenu::GetClassStatic | BlackJackMenu.obj | debug, function body compared, high
+int __cdecl BlackJackMenu_GetClassStatic()
 {
     return 0x439;
 }
@@ -85,10 +91,12 @@ void FUN_007399d0_shell::BlackJackMenu_Shuffle()
 
 struct FUN_00734d30_shell
 {
-    int __thiscall HasFlag(int aFlag);
+    int __thiscall BlackJackMenu_IsFlagSet(int aFlag);
 };
 // @fnv 0x00734d30
-int __thiscall FUN_00734d30_shell::HasFlag(int aFlag)
+// src: XBOX_DEBUG_PDB 0x00734d30
+// pdb: BlackJackMenu::IsFlagSet | BlackJackMenu.obj | debug, function body compared, high
+int __thiscall FUN_00734d30_shell::BlackJackMenu_IsFlagSet(int aFlag)
 {
     return (*(reinterpret_cast<int*>(this) + 0xdb0 / 4) & aFlag) != 0;
 }
@@ -181,13 +189,14 @@ FUN_00733f50_shell* FUN_00733f50_shell::ClearFields_00733f50()
 
 struct FUN_00733f90_shell
 {
-    char __thiscall BlackJackMenu_HasTiles();
+    char __thiscall BlackJackMenu_IsWellFormedMenu();
 };
 
 // Checks the ten int fields starting at offset 13 and returns 1 only if none of them is zero, otherwise 0.
 // @fnv 0x00733f90
-// src: COMMUNITY 0x00733f90
-char __thiscall FUN_00733f90_shell::BlackJackMenu_HasTiles()
+// src: XBOX_DEBUG_PDB 0x00733f90 (was COMMUNITY)
+// pdb: BlackJackMenu::IsWellFormedMenu | BlackJackMenu.obj | debug, function body compared, high
+char __thiscall FUN_00733f90_shell::BlackJackMenu_IsWellFormedMenu()
 {
     for (int i = 0; i < 10; ++i)
     {
@@ -199,11 +208,13 @@ char __thiscall FUN_00733f90_shell::BlackJackMenu_HasTiles()
 
 struct FUN_00738fb0_shell
 {
-    int __thiscall GetAdjustedValue(int a1);
+    int __thiscall BlackJackMenu_GetNumericCardValue(int a1);
 };
 // Returns 10 for inputs 9-11, 11 for input 12, and otherwise the input plus 2.
 // @fnv 0x00738fb0
-int FUN_00738fb0_shell::GetAdjustedValue(int aiValue)
+// src: XBOX_DEBUG_PDB 0x00738fb0
+// pdb: BlackJackMenu::GetNumericCardValue | BlackJackMenu.obj | debug, function body compared, high
+int FUN_00738fb0_shell::BlackJackMenu_GetNumericCardValue(int aiValue)
 {
     switch (aiValue)
     {
@@ -299,8 +310,9 @@ extern const float g_011db5ec_arg1;
 extern NiPointer<AnimIdle> g_011d90bc;
 
 // @fnv 0x00733500
-// src: COMMUNITY 0x00733500
-void __cdecl BlackJackMenu_DrawScene()
+// src: XBOX_RETAIL_PDB 0x00733500 (was COMMUNITY)
+// pdb: BlackJackMenu::Draw3DElements | BlackJackMenu.obj | retail, function body compared, high
+void __cdecl BlackJackMenu_Draw3DElements()
 {
     NiXenonRenderer_GetRenderer()->RendererClearBufferHook(0, 4);
     Node_00733500* pPlayerNode = Main_GetWorldSceneGraph();
@@ -375,14 +387,15 @@ struct FUN_00738270_shell
     NiAVObject* m_pCardObject2;
     NiAVObject* m_pCardObject3;
 
-    void __thiscall UncullCardObjects();
+    void __thiscall BlackJackMenu_ResetCardAlpha();
 };
 
 // Builds card, card-back and shadow node names for indices 1-7 on three objects, un-culls each found node, then updates g_011d9098.
 // @fnv 0x00738270
-// pdb: BlackJackMenu::ResetCardAlpha | BlackJackMenu.obj | debug, object-file run extension, low
+// src: XBOX_RETAIL_PDB 0x00738270
+// pdb: BlackJackMenu::ResetCardAlpha | BlackJackMenu.obj | retail, function body compared, high
 // pdb locals: cardBackRefName, pavobj, cardRefName, shadowRefName, i
-void FUN_00738270_shell::UncullCardObjects()
+void FUN_00738270_shell::BlackJackMenu_ResetCardAlpha()
 {
     char cardBackRefName[30];
     NiAVObject* pavobj;
@@ -554,39 +567,40 @@ struct FUN_007393f0_shell
     G2* _dealerHand;
     G2* _playerHand;
 
-    int DrawCard(int a1, int a2, int a3);
-    int DrawCard(G2* hand, int a1, int a2);
+    int BlackJackMenu_DealCard(int a1, int a2, int a3);
+    int BlackJackMenu_DealCard(G2* hand, int a1, int a2);
     void BlackJackMenu_GetHandValue(G2* pHand);
 
-    void __thiscall DealInitialCards();
+    void __thiscall BlackJackMenu_DealHand();
 };
 
 // @fnv 0x007393f0
-// pdb: BlackJackMenu::DealHand | BlackJackMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x007393f0
+// pdb: BlackJackMenu::DealHand | BlackJackMenu.obj | retail, function body compared, high
 // pdb locals: cardindex
-void __thiscall FUN_007393f0_shell::DealInitialCards()
+void __thiscall FUN_007393f0_shell::BlackJackMenu_DealHand()
 {
     int cardindex;
 
     this->_handResult0 = 0;
     this->_handResult1 = 0;
 
-    cardindex = this->DrawCard(0, 0, 0);
+    cardindex = this->BlackJackMenu_DealCard(0, 0, 0);
     if (this->_dealerHand == 0 || this->_dealerHand->_ref_008256d0())
         this->_dealerHand->_ref_00726c60(&this->_deck[cardindex]);
     else
         this->_dealerHand->AddHead(&this->_deck[cardindex]);
 
-    cardindex = this->DrawCard(0, 0, 0);
+    cardindex = this->BlackJackMenu_DealCard(0, 0, 0);
     if (this->_playerHand == 0 || this->_playerHand->_ref_008256d0())
         this->_playerHand->_ref_00726c60(&this->_deck[cardindex]);
     else
         this->_dealerHand->AddHead(&this->_deck[cardindex]);
 
-    cardindex = this->DrawCard(this->_dealerHand, 1, 1);
+    cardindex = this->BlackJackMenu_DealCard(this->_dealerHand, 1, 1);
     reinterpret_cast<SoundListView*>(this->_dealerHand)->AddTail(&this->_deck[cardindex]);
 
-    cardindex = this->DrawCard(this->_playerHand, 1, 0);
+    cardindex = this->BlackJackMenu_DealCard(this->_playerHand, 1, 0);
     reinterpret_cast<SoundListView*>(this->_playerHand)->AddTail(&this->_deck[cardindex]);
 
     this->BlackJackMenu_GetHandValue(this->_playerHand);
@@ -755,7 +769,7 @@ struct SetMgrB
 
 struct SetMgrC
 {
-    void ClearField();
+    void BlackJackMenu_ZeroFlags();
 };
 
 extern SetMgr* DAT_011d9058;
@@ -797,7 +811,7 @@ class FUN_007315e0 : public SetBase
 
     FUN_007315e0();
     virtual ~FUN_007315e0();
-    void ClearField();
+    void BlackJackMenu_ZeroFlags();
 };
 
 // @fnv 0x007315e0
@@ -810,7 +824,7 @@ FUN_007315e0::FUN_007315e0()
     m7C = 0;
     if (DAT_011d9058->TESCasino_GetChipType() != 0)
         m74 = (void*)DAT_011dea3c->FUN_00575610((int)DAT_011d9058->TESCasino_GetChipType());
-    ClearField();
+    BlackJackMenu_ZeroFlags();
 }
 
 struct Member731710A
@@ -1359,7 +1373,7 @@ struct FUN_007399f0_cls
     unsigned char _pad0[0xdb4];
     int m_db4;
 
-    bool __thiscall HasFlag(int aFlag);
+    bool __thiscall BlackJackMenu_IsFlagSet(int aFlag);
     void __thiscall BlackJackMenu_HighlightSelectedDeck();
 };
 
@@ -1372,7 +1386,7 @@ void __thiscall FUN_007399f0_cls::BlackJackMenu_HighlightSelectedDeck()
     Local12_cls tmp;
     NiAVObject* node;
 
-    if (HasFlag(0x10))
+    if (BlackJackMenu_IsFlagSet(0x10))
     {
         node = BSUtilities_GetObjectByName(m_db4, str_01070e58);
         node->FUN_00450f90(true);
@@ -2663,7 +2677,7 @@ struct Menu90
     void BlackJackMenu_SetBetChips();
     void BlackJackMenu_SetSideHandVisibility(int);
     void BlackJackMenu_ClearDeckHighlight();
-    NiAVObject* BlackJackMenu_SetupCamera();
+    NiAVObject* BlackJackMenu_Create3DCamera();
 };
 // @fnv 0x00732540
 // src: XBOX_RETAIL_PDB 0x00732540
@@ -2749,7 +2763,7 @@ void Menu90::BlackJackMenu_Prepare3DElements()
     const NiUpdateData update210(0.0f, false, false);
     ((Pointer90<NiNode>*)&DAT_011d9098)->Modelloader_GetReferencedThis()->Update(update210);
     if (!DAT_011d90bc.Modelloader_GetReferencedThis())
-        DAT_011d90bc.FUN_0066b0d0(BlackJackMenu_SetupCamera());
+        DAT_011d90bc.FUN_0066b0d0(BlackJackMenu_Create3DCamera());
     NiAVObject* object33 = BSUtilities_GetObjectByName(rootdb4, "Deck:0");
     Property90* property2 = (!reinterpret_cast<Property90*>(object33->GetProperty(3)) ? false
                                                     : (reinterpret_cast<Property90*>(object33->GetProperty(3))->FUN_00441110() >= 8 &&
@@ -3036,10 +3050,10 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
         delete oldMenu;
     Tile* pTile = pInterface->CombatController_GetCombatState()->Tile_ReadFile(DAT_01070c38);
     DAT_011d9050 = (DAT_011d9050_S*)pTile->Tile_GetMenu();
-    if (DAT_011d9050 && ((BlackJackMenu*)DAT_011d9050)->GetClass() == Object_Return0x439())
+    if (DAT_011d9050 && ((BlackJackMenu*)DAT_011d9050)->GetClass() == BlackJackMenu_GetClassStatic())
     {
         ((BlackJackMenu*)DAT_011d9050)->FUN_00a1dc70((TileMenu*)pTile, false);
-        if (!static_cast<unsigned char>(((BlackJackMenu*)DAT_011d9050)->BlackJackMenu_HasTiles()))
+        if (!static_cast<unsigned char>(((BlackJackMenu*)DAT_011d9050)->BlackJackMenu_IsWellFormedMenu()))
         {
             Warning_005b5e40(DAT_01070be0);
             return 0;
@@ -3075,7 +3089,7 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
         ((BlackJackMenu*)DAT_011d9050)->Prepare3DElements();
         ((BlackJackMenu*)DAT_011d9050)->FUN_00a1dc20(0);
         ((BlackJackMenu*)DAT_011d9050)->tile40->FUN_00700320(0xfa3, 0);
-        ((BlackJackMenu*)DAT_011d9050)->ClearField();
+        ((BlackJackMenu*)DAT_011d9050)->BlackJackMenu_ZeroFlags();
         return pTile;
     }
     else if (DAT_011d9050 && ((BlackJackMenu*)DAT_011d9050)->FUN_00726070())
@@ -3085,9 +3099,10 @@ Tile* BlackJackMenu_Create(SetMgr* casino, int minimum, int maximum, int require
 
 NiAVObject* __cdecl BSUtilities_GetObjectByName(NiAVObject*, const char*);
 // @fnv 0x00737e50
-// pdb: BlackJackMenu::UpdateCardAlpha | BlackJackMenu.obj | debug, object-file run extension, low
+// src: XBOX_RETAIL_PDB 0x00737e50
+// pdb: BlackJackMenu::UpdateCardAlpha | BlackJackMenu.obj | retail, function body compared, high
 // pdb locals: cardBackRefName, pavobj, cardRefName, shadowRefName, i
-void BlackJackMenu::UpdateCulledNodes()
+void BlackJackMenu::UpdateCardAlpha()
 {
     char p[30];
     char h[30];
@@ -3170,7 +3185,7 @@ struct BlackjackButtonMenu
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24;
     int state;
-    bool HasFlag(unsigned int);
+    bool BlackJackMenu_IsFlagSet(unsigned int);
     void BlackJackMenu_SetTileTextAlpha(int, float);
     void BlackJackMenu_UpdateTileAlpha(int);
 };
@@ -3185,9 +3200,9 @@ void BlackjackButtonMenu::BlackJackMenu_UpdateTileAlpha(int TI)
     switch (TI)
     {
     case 10:
-        if (HasFlag(0x10))
+        if (BlackJackMenu_IsFlagSet(0x10))
         {
-            if (HasFlag(0x800))
+            if (BlackJackMenu_IsFlagSet(0x800))
             {
                 BlackJackMenu_SetTileTextAlpha(3, DAT_0101e704);
                 BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
@@ -3195,16 +3210,16 @@ void BlackjackButtonMenu::BlackJackMenu_UpdateTileAlpha(int TI)
             else
             {
                 BlackJackMenu_SetTileTextAlpha(3, DAT_01023cd8);
-                HasFlag(0x100) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
+                BlackJackMenu_IsFlagSet(0x100) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
             }
             BlackJackMenu_SetTileTextAlpha(5, DAT_0101e704);
             BlackJackMenu_SetTileTextAlpha(7, DAT_0101e704);
             BlackJackMenu_SetTileTextAlpha(8, DAT_01023cd8);
-            HasFlag(0x400) ? BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8);
+            BlackJackMenu_IsFlagSet(0x400) ? BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8);
         }
         else
         {
-            if (HasFlag(0x400) || HasFlag(0x20))
+            if (BlackJackMenu_IsFlagSet(0x400) || BlackJackMenu_IsFlagSet(0x20))
             {
                 BlackJackMenu_SetTileTextAlpha(3, DAT_0101e704);
                 BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
@@ -3214,57 +3229,57 @@ void BlackjackButtonMenu::BlackJackMenu_UpdateTileAlpha(int TI)
             else
             {
                 BlackJackMenu_SetTileTextAlpha(3, DAT_01023cd8);
-                HasFlag(0x40) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
-                HasFlag(4) ? BlackJackMenu_SetTileTextAlpha(5, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(5, DAT_0101e704);
-                HasFlag(1) ? BlackJackMenu_SetTileTextAlpha(7, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(7, DAT_01023cd8);
+                BlackJackMenu_IsFlagSet(0x40) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
+                BlackJackMenu_IsFlagSet(4) ? BlackJackMenu_SetTileTextAlpha(5, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(5, DAT_0101e704);
+                BlackJackMenu_IsFlagSet(1) ? BlackJackMenu_SetTileTextAlpha(7, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(7, DAT_01023cd8);
             }
-            HasFlag(0x20) && (!HasFlag(8) || HasFlag(0x800)) ? BlackJackMenu_SetTileTextAlpha(8, DAT_0101e704)
+            BlackJackMenu_IsFlagSet(0x20) && (!BlackJackMenu_IsFlagSet(8) || BlackJackMenu_IsFlagSet(0x800)) ? BlackJackMenu_SetTileTextAlpha(8, DAT_0101e704)
                                                              : BlackJackMenu_SetTileTextAlpha(8, DAT_01023cd8);
-            !HasFlag(0x800) && HasFlag(8) ? BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704);
+            !BlackJackMenu_IsFlagSet(0x800) && BlackJackMenu_IsFlagSet(8) ? BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704);
         }
         break;
     case 3:
-        if (HasFlag(0x10))
+        if (BlackJackMenu_IsFlagSet(0x10))
         {
-            HasFlag(0x800) ? BlackJackMenu_SetTileTextAlpha(3, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(3, DAT_01023cd8);
+            BlackJackMenu_IsFlagSet(0x800) ? BlackJackMenu_SetTileTextAlpha(3, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(3, DAT_01023cd8);
         }
         else
         {
-            HasFlag(0x400) ? BlackJackMenu_SetTileTextAlpha(3, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(3, DAT_01023cd8);
+            BlackJackMenu_IsFlagSet(0x400) ? BlackJackMenu_SetTileTextAlpha(3, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(3, DAT_01023cd8);
         }
         break;
     case 4:
-        if (HasFlag(0x10))
+        if (BlackJackMenu_IsFlagSet(0x10))
         {
-            HasFlag(0x100) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
+            BlackJackMenu_IsFlagSet(0x100) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
         }
         else
         {
-            HasFlag(0x40) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
+            BlackJackMenu_IsFlagSet(0x40) ? BlackJackMenu_SetTileTextAlpha(4, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(4, DAT_0101e704);
         }
         break;
     case 5:
-        if (HasFlag(0x10))
+        if (BlackJackMenu_IsFlagSet(0x10))
         {
             BlackJackMenu_SetTileTextAlpha(5, DAT_0101e704);
         }
         else
         {
-            HasFlag(4) ? BlackJackMenu_SetTileTextAlpha(5, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(5, DAT_0101e704);
+            BlackJackMenu_IsFlagSet(4) ? BlackJackMenu_SetTileTextAlpha(5, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(5, DAT_0101e704);
         }
         break;
     case 6:
-        if (HasFlag(0x10))
+        if (BlackJackMenu_IsFlagSet(0x10))
         {
-            HasFlag(0x400) ? BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8);
+            BlackJackMenu_IsFlagSet(0x400) ? BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8);
         }
         else
         {
-            !HasFlag(0x800) && HasFlag(8) ? BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704);
+            !BlackJackMenu_IsFlagSet(0x800) && BlackJackMenu_IsFlagSet(8) ? BlackJackMenu_SetTileTextAlpha(6, DAT_01023cd8) : BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704);
         }
         break;
     case 7:
-        HasFlag(1) ? BlackJackMenu_SetTileTextAlpha(7, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(7, DAT_01023cd8);
+        BlackJackMenu_IsFlagSet(1) ? BlackJackMenu_SetTileTextAlpha(7, DAT_0101e704) : BlackJackMenu_SetTileTextAlpha(7, DAT_01023cd8);
         break;
     case 8:
         BlackJackMenu_SetTileTextAlpha(8, DAT_01023cd8);
@@ -3328,14 +3343,15 @@ struct BJDeck
     int count;
     void Shuffle();
     int HandValue(void*);
-    int CardValue(int);
-    int DrawCard(void*, bool, bool);
+    int BlackJackMenu_GetNumericCardValue(int);
+    int BlackJackMenu_DealCard(void*, bool, bool);
 };
 // @fnv 0x00739090
-// pdb: BlackJackMenu::DealCard | BlackJackMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x00739090
+// pdb: BlackJackMenu::DealCard | BlackJackMenu.obj | retail, function body compared, high
 // pdb params: pHand, bApplyLuck, bIsDealer
 // pdb locals: tCard, card, cardindex, bestHighIndex, bestLowTotal, pointTotal, luckPool, bestLowIndex, num_lc, bestHighTotal, i, tCardValue, tPT
-int BJDeck::DrawCard(void* hand, bool useSkill, bool split)
+int BJDeck::BlackJackMenu_DealCard(void* hand, bool useSkill, bool split)
 {
     BJCard last;
     BJCard selected3;
@@ -3359,7 +3375,7 @@ int BJDeck::DrawCard(void* hand, bool useSkill, bool split)
             indices[fill2] = GetRandomNumberInRange(0, count);
         for (int scan = 0; scan < trials9; scan++)
         {
-            int value_ = CardValue(cards[indices[scan]].rank);
+            int value_ = BlackJackMenu_GetNumericCardValue(cards[indices[scan]].rank);
             if (value_ == 11)
                 value_ = value_ + total6 > 21 ? 1 : 11;
             if (total6 > 9)
@@ -3550,7 +3566,7 @@ int OwnQ::BlackJackMenu_GetHandValue(Node129* pHand)
     while (pIter_lcjr && *pIter_lcjr->FUN_006815c0())
     {
         pCard_biq = (int*)*pIter_lcjr->FUN_006815c0();
-        iTotal += ((FUN_00738fb0_shell*)this)->GetAdjustedValue(*pCard_biq);
+        iTotal += ((FUN_00738fb0_shell*)this)->BlackJackMenu_GetNumericCardValue(*pCard_biq);
         if (*pCard_biq == 12)
             iAces++;
         pIter_lcjr = pIter_lcjr->FUN_00726070();
@@ -3617,15 +3633,15 @@ struct InputMenu
     CardHand* dealer;
     CardHand* hand;
     CardHand* split;
-    void HandleAction(int, void*);
+    void BlackJackMenu_DoClick(int, void*);
     void BlackJackMenu_UpdateTileAlpha(int);
-    bool HasFlag(int);
+    bool BlackJackMenu_IsFlagSet(int);
     void SetFlag(int, bool);
-    int DrawCard(void*, bool, bool);
+    int BlackJackMenu_DealCard(void*, bool, bool);
     int BlackJackMenu_GetHandValue(CardHand*);
-    void ClearField();
+    void BlackJackMenu_ZeroFlags();
     void BlackJackMenu_SetTileTextAlpha(int, float);
-    void DealInitialCards();
+    void BlackJackMenu_DealHand();
     bool BlackJackMenu_CanDoubleDown(bool);
     void BlackJackMenu_SetBetChips();
     void BlackJackMenu_SwapCardTextures(int, int, CardInfo*);
@@ -3633,10 +3649,11 @@ struct InputMenu
 };
 // Dispatches a UI action (hit, double, split, raise, lower, max, stand) to the appropriate blackjack state transition and card logic.
 // @fnv 0x00733ff0
+// src: XBOX_RETAIL_PDB 0x00733ff0
 // pdb: BlackJackMenu::DoClick | BlackJackMenu.obj | retail, unique string literal, high
 // pdb params: aiID, apTarget
 // pdb locals: cardindex, hValue, cl, cardCount, previousBet, hValue1, clist, cd, hValue2
-void InputMenu::HandleAction(int aiID, void* apTarget)
+void InputMenu::BlackJackMenu_DoClick(int aiID, void* apTarget)
 {
     if (state == 10 || state == 4)
     {
@@ -3662,9 +3679,9 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
                 SetFlag(0x100, false);
                 SetFlag(0x40, false);
                 SetFlag(4, false);
-                if (HasFlag(0x10) && !HasFlag(0x800))
+                if (BlackJackMenu_IsFlagSet(0x10) && !BlackJackMenu_IsFlagSet(0x800))
                 {
-                    hitIndex7 = DrawCard(split, true, false);
+                    hitIndex7 = BlackJackMenu_DealCard(split, true, false);
                     split->FUN_00905820(&cards[hitIndex7]);
                     hitTotal7 = BlackJackMenu_GetHandValue(split);
                     if (hitTotal7 >= 21)
@@ -3687,9 +3704,9 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
                         text->Set(0xfc4, DAT_01070cc0, true);
                     }
                 }
-                else if (!HasFlag(0x10) && !HasFlag(0x400))
+                else if (!BlackJackMenu_IsFlagSet(0x10) && !BlackJackMenu_IsFlagSet(0x400))
                 {
-                    hitIndex7 = DrawCard(hand, true, false);
+                    hitIndex7 = BlackJackMenu_DealCard(hand, true, false);
                     hand->FUN_00905820(&cards[hitIndex7]);
                     hitTotal7 = BlackJackMenu_GetHandValue(hand);
                     if (hitTotal7 >= 21)
@@ -3719,7 +3736,7 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
             if (state == 10)
             {
                 state = 1;
-                ClearField();
+                BlackJackMenu_ZeroFlags();
                 flag79 = false;
                 flag78 = false;
                 splitBet = 0;
@@ -3729,22 +3746,22 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
                 BlackJackMenu_SetTileTextAlpha(6, DAT_0101e704);
                 BlackJackMenu_SetTileTextAlpha(7, DAT_0101e704);
                 BlackJackMenu_SetTileTextAlpha(8, DAT_0101e704);
-                DealInitialCards();
+                BlackJackMenu_DealHand();
             }
             else if (state == 4)
             {
-                if (HasFlag(0x10) && HasFlag(0x100))
+                if (BlackJackMenu_IsFlagSet(0x10) && BlackJackMenu_IsFlagSet(0x100))
                 {
                 }
-                else if (HasFlag(0x40))
+                else if (BlackJackMenu_IsFlagSet(0x40))
                 {
                     bet *= 2;
                     SetFlag(0x80, true);
                     SetFlag(0x400, true);
                     int doubleIndex = 0;
-                    doubleIndex = DrawCard(hand, true, false);
+                    doubleIndex = BlackJackMenu_DealCard(hand, true, false);
                     hand->FUN_00905820(&cards[doubleIndex]);
-                    if (!HasFlag(0x400) && HasFlag(0x40))
+                    if (!BlackJackMenu_IsFlagSet(0x400) && BlackJackMenu_IsFlagSet(0x40))
                         BlackJackMenu_CanDoubleDown(false);
                     state = 2;
                     SetFlag(1, true);
@@ -3786,7 +3803,7 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
             }
             else if (state == 4)
             {
-                if (HasFlag(4))
+                if (BlackJackMenu_IsFlagSet(4))
                 {
                     SetFlag(0x100, false);
                     SetFlag(0x40, false);
@@ -3801,9 +3818,9 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
                     else
                         split->FUN_005ae3d0(splitCard7);
                     BlackJackMenu_SwapCardTextures(1, 1, splitCard7);
-                    splitIndex = DrawCard(hand, false, false);
+                    splitIndex = BlackJackMenu_DealCard(hand, false, false);
                     secondNode3->FUN_00726c60(&cards[splitIndex]);
-                    splitIndex = DrawCard(split, false, false);
+                    splitIndex = BlackJackMenu_DealCard(split, false, false);
                     split->FUN_00905820(&cards[splitIndex]);
                     int handTotal8 = BlackJackMenu_GetHandValue(hand);
                     int splitTotal2 = BlackJackMenu_GetHandValue(hand);
@@ -3854,11 +3871,11 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
             }
             else if (state == 4)
             {
-                if (HasFlag(8))
+                if (BlackJackMenu_IsFlagSet(8))
                 {
-                    if (HasFlag(0x10) && !HasFlag(0x400))
+                    if (BlackJackMenu_IsFlagSet(0x10) && !BlackJackMenu_IsFlagSet(0x400))
                         SetFlag(0x10, false);
-                    else if (!HasFlag(0x10) && !HasFlag(0x800))
+                    else if (!BlackJackMenu_IsFlagSet(0x10) && !BlackJackMenu_IsFlagSet(0x800))
                         SetFlag(0x10, true);
                     BlackJackMenu_HighlightSelectedDeck();
                     text->Set(0xfc4, "", true);
@@ -3878,7 +3895,7 @@ void InputMenu::HandleAction(int aiID, void* apTarget)
             }
             if (state == 4)
             {
-                if (!HasFlag(1))
+                if (!BlackJackMenu_IsFlagSet(1))
                 {
                     SetFlag(0x400, true);
                     result = 6;
