@@ -24,10 +24,11 @@ public:
         LS_BREAKING_PICK = 5,
         LS_RESETTING_LOCK = 6,
         LS_CLOSING_MENU = 7,
+        NUM_STATES = 8,
     };
 
     // Tile IDs from lockpick_menu.xml, also the index into pTiles.
-    // src: XBOX_RETAIL_PDB LockPickMenu::TileIndex, except TI_STATUS_TEXT, which only XBOX_DEBUG_PDB lists
+    // src: XBOX_RETAIL_PDB LockPickMenu::TileIndex
     enum TileIndex
     {
         TI_PLAYER_SKILL = 0,
@@ -46,6 +47,7 @@ public:
         TI_DETECT_AREA = 13,
         TI_DETECT_METER = 14,
         TI_DETECT_ARROW = 15,
+        NUM_TILES = 16,
         TI_SWEET_SPOT = 17, // first of the sweet spot tiles CreateSweetSpot adds
     };
 

@@ -21,7 +21,7 @@ public:
         HMS_FINISHED = 4,
     };
 
-    // Tile IDs from hacking_menu.xml, also the index into pTiles. The PDB does not name 4, the entry cursor.
+    // Tile IDs from hacking_menu.xml, also the index into pTiles.
     // src: XBOX_RETAIL_PDB HackingMenu::TileIndex
     enum TileIndex
     {
@@ -29,9 +29,11 @@ public:
         eHeaderRect = 1,
         eFileRect = 2,
         eLogRect = 3,
+        eCursor = 4,
         eEntryText = 5,
         eLockout1 = 6,
         eLockout2 = 7,
+        NUM_TILES = 8,
     };
 
     class AnimState

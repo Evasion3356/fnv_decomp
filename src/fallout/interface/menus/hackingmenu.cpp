@@ -949,12 +949,12 @@ void HackingMenu::UpdateCursorPos()
             if (selected)
                 multiplier = BSstrlen(selected);
         }
-        for (Node* current = reinterpret_cast<Node*>(pTiles[eEntryText]); current && current != reinterpret_cast<Node*>(pTiles[4])->FUN_0045cd60(); current = current->FUN_0045cd60())
+        for (Node* current = reinterpret_cast<Node*>(pTiles[eEntryText]); current && current != reinterpret_cast<Node*>(pTiles[eCursor])->FUN_0045cd60(); current = current->FUN_0045cd60())
         {
             current->FUN_00a011b0(0xfa1);
             total += FUN_00ec62c0();
         }
-        reinterpret_cast<Node*>(pTiles[4])->FUN_00700320(0xfa1, multiplier * 17 + total);
+        reinterpret_cast<Node*>(pTiles[eCursor])->FUN_00700320(0xfa1, multiplier * 17 + total);
     }
 }
 
@@ -1278,14 +1278,14 @@ void HackingMenu::UpdateScrollingCursor(HackEntry* apIO)
     int x8 = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetFloatValue(0xfa1) + len4 * 0x11;
     int y = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetFloatValue(0xfa2);
     HTile* parent;
-    for (parent = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetParentTile(); parent && parent != reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[4])->GetParentTile();
+    for (parent = reinterpret_cast<fnv_0076ac10::HTile*>(apIO->tile)->GetParentTile(); parent && parent != reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[eCursor])->GetParentTile();
          parent = parent->GetParentTile())
     {
         x8 += (int)parent->GetFloatValue(0xfa1);
         y += (int)parent->GetFloatValue(0xfa2);
     }
-    reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[4])->Set(0xfa1, x8);
-    reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[4])->Set(0xfa2, y);
+    reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[eCursor])->Set(0xfa1, x8);
+    reinterpret_cast<fnv_0076ac10::HTile*>(pTiles[eCursor])->Set(0xfa2, y);
 }
 
 
@@ -2372,11 +2372,11 @@ void HackingMenu::UpdateDialog()
         {
             Tile* i;
             j = 0;
-            for (i = pTiles[eEntryText]; i && i != pTiles[4]->FUN_0045cd60(); i = i->FUN_0045cd60())
+            for (i = pTiles[eEntryText]; i && i != pTiles[eCursor]->FUN_0045cd60(); i = i->FUN_0045cd60())
             {
                 j += (int)i->FUN_00a011b0(0xfa2);
             }
-            pTiles[4]->FUN_00700320(0xfa2, j);
+            pTiles[eCursor]->FUN_00700320(0xfa2, j);
             eStage = HMS_INGAME;
         }
         break;
@@ -3088,7 +3088,7 @@ Tile84* HackingMenu_Create(Ref84* apTerminalRef)
         {
             tile4->FUN_00700320(4102, 1);
             DAT_011d95b8->eStage = HackingMenu::HMS_FINISHED;
-            reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[4])->FUN_00700320(4003, 0);
+            reinterpret_cast<Tile84*>(DAT_011d95b8->pTiles[HackingMenu::eCursor])->FUN_00700320(4003, 0);
         }
         else
         {
