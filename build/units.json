@@ -977,7 +977,7 @@
     },
     {
      "address": "0x007c2420",
-     "symbol": "?SlotMachineMenu_SetShouldExit@@YAXXZ",
+     "symbol": "?SlotMachineMenu_Close@@YAXXZ",
      "size": 62
     },
     {
@@ -25903,7 +25903,7 @@
    "functions": [
     {
      "address": "0x007c2180",
-     "symbol": "?BlackJackMenu_SetupCamera@Target2180@@QAEPAUFUN_00a712f0@@XZ",
+     "symbol": "?BlackJackMenu_Create3DCamera@Target2180@@QAEPAUFUN_00a712f0@@XZ",
      "size": 658
     },
     {
@@ -25942,7 +25942,7 @@
     "_DAT_01203144": "0x01203144",
     "_DAT_01203150": "0x01203150",
     "___security_cookie": "0x011c16bc",
-    "__ehhandler$?BlackJackMenu_SetupCamera@Target2180@@QAEPAUFUN_00a712f0@@XZ": "0x00f0de9a"
+    "__ehhandler$?BlackJackMenu_Create3DCamera@Target2180@@QAEPAUFUN_00a712f0@@XZ": "0x00f0de9a"
    }
   },
   {
@@ -99396,7 +99396,7 @@
     },
     {
      "address": "0x007316f0",
-     "symbol": "?ClearField@FUN_007316f0_shell@@QAEXXZ",
+     "symbol": "?BlackJackMenu_ZeroFlags@FUN_007316f0_shell@@QAEXXZ",
      "size": 24
     },
     {
@@ -99406,12 +99406,12 @@
     },
     {
      "address": "0x00731790",
-     "symbol": "?GetMenuID_00731790@BlackJackMenu@@QAEHXZ",
+     "symbol": "?BlackJackMenu_GetClass@BlackJackMenu@@QAEHXZ",
      "size": 16
     },
     {
      "address": "0x007317a0",
-     "symbol": "?SetTile@BlackJackMenu@@QAEXHPAVTile@@@Z",
+     "symbol": "?AttachTileByID@BlackJackMenu@@QAEXHPAVTile@@@Z",
      "size": 38
     },
     {
@@ -99446,7 +99446,7 @@
     },
     {
      "address": "0x00733500",
-     "symbol": "?BlackJackMenu_DrawScene@@YAXXZ",
+     "symbol": "?BlackJackMenu_Draw3DElements@@YAXXZ",
      "size": 301
     },
     {
@@ -99461,12 +99461,12 @@
     },
     {
      "address": "0x00733f80",
-     "symbol": "?Object_Return0x439@@YAHXZ",
+     "symbol": "?BlackJackMenu_GetClassStatic@@YAHXZ",
      "size": 10
     },
     {
      "address": "0x00733f90",
-     "symbol": "?BlackJackMenu_HasTiles@FUN_00733f90_shell@@QAEDXZ",
+     "symbol": "?BlackJackMenu_IsWellFormedMenu@FUN_00733f90_shell@@QAEDXZ",
      "size": 58
     },
     {
@@ -99476,12 +99476,12 @@
     },
     {
      "address": "0x00733ff0",
-     "symbol": "?HandleAction@InputMenu@@QAEXHPAX@Z",
+     "symbol": "?BlackJackMenu_DoClick@InputMenu@@QAEXHPAX@Z",
      "size": 3392
     },
     {
      "address": "0x00734d30",
-     "symbol": "?HasFlag@FUN_00734d30_shell@@QAEHH@Z",
+     "symbol": "?BlackJackMenu_IsFlagSet@FUN_00734d30_shell@@QAEHH@Z",
      "size": 31
     },
     {
@@ -99491,12 +99491,12 @@
     },
     {
      "address": "0x00737e50",
-     "symbol": "?UpdateCulledNodes@BlackJackMenu@@QAEXXZ",
+     "symbol": "?UpdateCardAlpha@BlackJackMenu@@QAEXXZ",
      "size": 1052
     },
     {
      "address": "0x00738270",
-     "symbol": "?UncullCardObjects@FUN_00738270_shell@@QAEXXZ",
+     "symbol": "?BlackJackMenu_ResetCardAlpha@FUN_00738270_shell@@QAEXXZ",
      "size": 737
     },
     {
@@ -99516,7 +99516,7 @@
     },
     {
      "address": "0x00738fb0",
-     "symbol": "?GetAdjustedValue@FUN_00738fb0_shell@@QAEHH@Z",
+     "symbol": "?BlackJackMenu_GetNumericCardValue@FUN_00738fb0_shell@@QAEHH@Z",
      "size": 61
     },
     {
@@ -99526,12 +99526,12 @@
     },
     {
      "address": "0x00739090",
-     "symbol": "?DrawCard@BJDeck@@QAEHPAX_N1@Z",
+     "symbol": "?BlackJackMenu_DealCard@BJDeck@@QAEHPAX_N1@Z",
      "size": 859
     },
     {
      "address": "0x007393f0",
-     "symbol": "?DealInitialCards@FUN_007393f0_shell@@QAEXXZ",
+     "symbol": "?BlackJackMenu_DealHand@FUN_007393f0_shell@@QAEXXZ",
      "size": 427
     },
     {
@@ -99583,27 +99583,27 @@
    "symbols": {
     "??0Update90@@QAE@M_N0@Z": "0x0043d410",
     "??0UpdateDataX@@QAE@M_N0@Z": "0x0043d410",
-    "?ClearField@Menu129@@QAEXXZ": "0x007316f0",
-    "?DealInitialCards@FUN_007393f0_shell@@QAEXXZ": "0x007393f0",
+    "?BlackJackMenu_ZeroFlags@Menu129@@QAEXXZ": "0x007316f0",
+    "?BlackJackMenu_DealHand@FUN_007393f0_shell@@QAEXXZ": "0x007393f0",
     "?DestroyIfFlagged@FUN_007317d0_shell@@QAEPAXI@Z": "0x007317d0",
-    "?DrawCard@BJDeck@@QAEHPAX_N1@Z": "0x00739090",
+    "?BlackJackMenu_DealCard@BJDeck@@QAEHPAX_N1@Z": "0x00739090",
     "?GetMenuTitle@StartMenu@fnv_0073ab40@@QAEPBDXZ": "0x00403df0",
     "?GetObjectByName@SceneObjectLookup@@SAPAUNiAVObject@@PAU2@PBD@Z": "0x004aae30",
-    "?HandleAction@InputMenu@@QAEXHPAX@Z": "0x00733ff0",
-    "?HasFlag@FUN_00734d30_shell@@QAEHH@Z": "0x00734d30",
+    "?BlackJackMenu_DoClick@InputMenu@@QAEXHPAX@Z": "0x00733ff0",
+    "?BlackJackMenu_IsFlagSet@FUN_00734d30_shell@@QAEHH@Z": "0x00734d30",
     "?BlackJackMenu_ClearDeckHighlight@FUN_00739ad0_Holder@@QAEXXZ": "0x00739ad0",
     "?BlackJackMenu_Prepare3DElements@Menu90@@QAEXXZ": "0x00732540",
     "?BlackJackMenu_InitCasinoData@This731@fnv_00731d70@@QAE_NXZ": "0x00731d70",
     "?Set@TileHelper@fnv_0073ab40@@QAEXHPBD_N@Z": "0x00a01350",
     "?SetAppCulled@LodObject@@QAEX_N@Z": "0x00450f90",
-    "?SetTile@BlackJackMenu@fnv_007317a0@@QAEXHPAUTile@2@@Z": "0x007317a0",
+    "?AttachTileByID@BlackJackMenu@fnv_007317a0@@QAEXHPAUTile@2@@Z": "0x007317a0",
     "?SetTraitAndReset@Tile129@@QAEXHM@Z": "0x00a01290",
-    "?UncullCardObjects@FUN_00738270_shell@@QAEXXZ": "0x00738270",
+    "?BlackJackMenu_ResetCardAlpha@FUN_00738270_shell@@QAEXXZ": "0x00738270",
     "?Update@NiNode@@QAEXABUNiUpdateData@@@Z": "0x00a59c60",
     "?Update@RootNodeX@@QAEXABUUpdateDataX@@@Z": "0x00a59c60",
     "?BlackJackMenu_UpdateTileAlpha@BlackjackButtonMenu@@QAEXH@Z": "0x00738560",
     "?BlackJackMenu_SetBetChips@BlackJackChipsX@@QAEXXZ": "0x00739b30",
-    "?UpdateCulledNodes@Menu737e50@@QAEXXZ": "0x00737e50",
+    "?UpdateCardAlpha@Menu737e50@@QAEXXZ": "0x00737e50",
     "?BlackJackMenu_UpdateEarningsString@Menu129@@QAEXXZ": "0x0073ab40",
     "?$SG2721@fnv_0073ab40@@3QBDB": "0x01070e80",
     "?$SG2727@fnv_0073ab40@@3QBDB": "0x01029ca8",
@@ -99654,10 +99654,10 @@
     "?AddHead@G2@@QAEXABQAUPadding16ByteBlock@@@Z": "0x005ae3d0",
     "?AddTail@SoundListView@@QAEXABQAUPadding16ByteBlock@@@Z": "0x00905820",
     "?BSStringLength@fnv_00731800@@YAIPBD@Z": "0x0044a670",
-    "?CardValue@BJDeck@@QAEHH@Z": "0x00738fb0",
-    "?ClearField@BlackJackMenu@@QAEXXZ": "0x007316f0",
-    "?ClearField@FUN_007315e0@@QAEXXZ": "0x007316f0",
-    "?ClearField@InputMenu@@QAEXXZ": "0x007316f0",
+    "?BlackJackMenu_GetNumericCardValue@BJDeck@@QAEHH@Z": "0x00738fb0",
+    "?BlackJackMenu_ZeroFlags@BlackJackMenu@@QAEXXZ": "0x007316f0",
+    "?BlackJackMenu_ZeroFlags@FUN_007315e0@@QAEXXZ": "0x007316f0",
+    "?BlackJackMenu_ZeroFlags@InputMenu@@QAEXXZ": "0x007316f0",
     "?CreateTextureImage@TES731@fnv_00731d70@@QAEXPBDAAV?$NiPointer@VNiSourceTexture@@@@_N2@Z": "0x004568c0",
     "?DAT_01012058@@3QBDB": "0x01012058",
     "?DAT_01012058@fnv_0073ab40@@3QBDB": "0x01012058",
@@ -99705,13 +99705,13 @@
     "?DAT_011d90bc@@3U?$Pointer90@VNiAVObject@@@@A": "0x011d90bc",
     "?pPlayer@@3PAUSetMgrB@@A": "0x011dea3c",
     "?DAT_011f36ac@@3HA": "0x011f36ac",
-    "?DealInitialCards@InputMenu@@QAEXXZ": "0x007393f0",
+    "?BlackJackMenu_DealHand@InputMenu@@QAEXXZ": "0x007393f0",
     "?DereferenceIfNotNull@?$NiTPointerListView@PAVTESObjectREFR@@@blackjack_reference_list@@QBEPAXPAX@Z": "0x007b52d0",
     "?DetachAllChildren@NiNode@@QAEXXZ": "0x00572160",
     "?DispatchMessageToSink@@YAXPBDH0HMH@Z": "0x007052f0",
-    "?DrawCard@FUN_007393f0_shell@@QAEHHHH@Z": "0x00739090",
-    "?DrawCard@FUN_007393f0_shell@@QAEHPAUG2@@HH@Z": "0x00739090",
-    "?DrawCard@InputMenu@@QAEHPAX_N1@Z": "0x00739090",
+    "?BlackJackMenu_DealCard@FUN_007393f0_shell@@QAEHHHH@Z": "0x00739090",
+    "?BlackJackMenu_DealCard@FUN_007393f0_shell@@QAEHPAUG2@@HH@Z": "0x00739090",
+    "?BlackJackMenu_DealCard@InputMenu@@QAEHPAX_N1@Z": "0x00739090",
     "?FUN_00403df0@Settings129@@QAEPBDXZ": "0x00403df0",
     "?BSsprintf@@YAHPADIPBDZZ": "0x00406d00",
     "?TESModel_GetModel@Name129@@QAEPBDXZ": "0x00408da0",
@@ -99772,8 +99772,8 @@
     "?TESCasino_GetChipType@SetMgr@@QAEPAXXZ": "0x007316d0",
     "?FUN_00731800@Helper731800@@QAEXXZ": "0x00731800",
     "?BlackJackMenu_Close@@YAXXZ": "0x00731d30",
-    "?Object_Return0x439@@YAHXZ": "0x00733f80",
-    "?BlackJackMenu_HasTiles@BlackJackMenu@@QAEDXZ": "0x00733f90",
+    "?BlackJackMenu_GetClassStatic@@YAHXZ": "0x00733f80",
+    "?BlackJackMenu_IsWellFormedMenu@BlackJackMenu@@QAEDXZ": "0x00733f90",
     "?BlackJackMenu_SetTileTextAlpha@BlackjackButtonMenu@@QAEXHM@Z": "0x00738c30",
     "?BlackJackMenu_SetTileTextAlpha@FUN_00738c30_shell@@QAEXHM@Z": "0x00738c30",
     "?BlackJackMenu_SetTileTextAlpha@InputMenu@@QAEXHM@Z": "0x00738c30",
@@ -99784,7 +99784,7 @@
     "?BlackJackMenu_SetSideHandVisibility@Menu90@@QAEXH@Z": "0x00739970",
     "?BlackJackMenu_HighlightSelectedDeck@InputMenu@@QAEXXZ": "0x007399f0",
     "?NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead@?$NiTPointerListView@PAVTESObjectREFR@@@blackjack_reference_list@@QAEPAHXZ": "0x0073ac90",
-    "?BlackJackMenu_SetupCamera@Menu90@@QAEPAVNiAVObject@@XZ": "0x007c2180",
+    "?BlackJackMenu_Create3DCamera@Menu90@@QAEPAVNiAVObject@@XZ": "0x007c2180",
     "?RaceSexMenu_GetProjectorFile@Mgr_00733500@@QAEPAVAnimIdle@@XZ": "0x007fd640",
     "?FUN_008256d0@CardHand@@QAE_NXZ": "0x008256d0",
     "?FUN_008256d0@Node129@@QAE_NXZ": "0x008256d0",
@@ -99817,7 +99817,7 @@
     "?BSCullingProcess_PushCullMode@Accum_00733500@@QAEXH@Z": "0x00c4f270",
     "?BSCullingProcess_PopCullMode@Accum_00733500@@QAEXXZ": "0x00c4f2d0",
     "?FUN_00ec7d40@@YAHH@Z": "0x00ec7d40",
-    "?GetAdjustedValue@FUN_00738fb0_shell@@QAEHH@Z": "0x00738fb0",
+    "?BlackJackMenu_GetNumericCardValue@FUN_00738fb0_shell@@QAEHH@Z": "0x00738fb0",
     "?GetAnimationData@Node_00733500@@QAEPAVAnimIdle@@XZ": "0x006629f0",
     "?GetField630@PlayerStandIn@fnv_007c06f0@@QAEHXZ": "0x007b8f10",
     "?GetFullName@FNStub@fnv_0073ab40@@QAEPADXZ": "0x00408da0",
@@ -99830,9 +99830,9 @@
     "?GetProperty@NiAVObject@@QAEPAVNiProperty@@I@Z": "0x00a59d30",
     "?GetRandomNumberInRange@@YAHHH@Z": "0x00944460",
     "?HandValue@BJDeck@@QAEHPAX@Z": "0x00738ff0",
-    "?HasFlag@BlackjackButtonMenu@@QAE_NI@Z": "0x00734d30",
-    "?HasFlag@FUN_007399f0_cls@@QAE_NH@Z": "0x00734d30",
-    "?HasFlag@InputMenu@@QAE_NH@Z": "0x00734d30",
+    "?BlackJackMenu_IsFlagSet@BlackjackButtonMenu@@QAE_NI@Z": "0x00734d30",
+    "?BlackJackMenu_IsFlagSet@FUN_007399f0_cls@@QAE_NH@Z": "0x00734d30",
+    "?BlackJackMenu_IsFlagSet@InputMenu@@QAE_NH@Z": "0x00734d30",
     "?BlackJackMenu_ClearDeckHighlight@Menu90@@QAEXXZ": "0x00739ad0",
     "?Prepare3DElements@BlackJackMenu@@QAEXXZ": "0x00732540",
     "?InitCasinoData@BlackJackMenu@@QAE_NXZ": "0x00731d70",
@@ -99914,10 +99914,10 @@
     "__ehhandler$??0FUN_00731710_cls@@QAE@XZ": "0x00f0c63b",
     "__ehhandler$??0FUN_007c06f0@fnv_007c06f0@@QAE@XZ": "0x00f0dd00",
     "__ehhandler$??1FUN_00731800@fnv_00731800@@UAE@XZ": "0x00f09819",
-    "__ehhandler$?DrawCard@BJDeck@@QAEHPAX_N1@Z": "0x00f09b50",
-    "__ehhandler$?BlackJackMenu_DrawScene@@YAXXZ": "0x00f099d8",
+    "__ehhandler$?BlackJackMenu_DealCard@BJDeck@@QAEHPAX_N1@Z": "0x00f09b50",
+    "__ehhandler$?BlackJackMenu_Draw3DElements@@YAXXZ": "0x00f099d8",
     "__ehhandler$?BlackJackMenu_Create@@YAPAVTile@@PAUSetMgr@@HHH@Z": "0x00f0dda5",
-    "__ehhandler$?HandleAction@InputMenu@@QAEXHPAX@Z": "0x00f09a10",
+    "__ehhandler$?BlackJackMenu_DoClick@InputMenu@@QAEXHPAX@Z": "0x00f09a10",
     "__ehhandler$?BlackJackMenu_Prepare3DElements@Menu90@@QAEXXZ": "0x00f099a7",
     "__ehhandler$?BlackJackMenu_InitCasinoData@This731@fnv_00731d70@@QAE_NXZ": "0x00f09866",
     "__real@0000000000000000": "0x01012060",
@@ -100061,7 +100061,7 @@
     "??B?$BlackjackStringT@D@@QBEPBDXZ": "0x00559450",
     "??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ": "0x00559450",
     "??__Fsound@?1??BlackJackMenu_DoIdle@BlackjackUpdate@@QAEXXZ@YAXXZ": "0x00fd7de0",
-    "?ClearField@BlackjackUpdate@@QAEXXZ": "0x007316f0",
+    "?BlackJackMenu_ZeroFlags@BlackjackUpdate@@QAEXXZ": "0x007316f0",
     "?DAT_010162c0@@3MB": "0x010162c0",
     "?DAT_01019f08@@3QBDB": "0x01019f08",
     "?DAT_0101c178@@3QBDB": "0x0101c178",
@@ -100098,7 +100098,7 @@
     "?DAT_011d90e0@@3MA": "0x011d90e0",
     "?pPlayer@@3PAUSetMgrB@@A": "0x011dea3c",
     "?DispatchMessageToSink@@YAXPBDH0HMH@Z": "0x007052f0",
-    "?DrawCard@BlackjackUpdate@@QAEHPAUFUN_0096a2d0@@_N1@Z": "0x00739090",
+    "?BlackJackMenu_DealCard@BlackjackUpdate@@QAEHPAUFUN_0096a2d0@@_N1@Z": "0x00739090",
     "?FUN_00403df0@Setting@@QAEPBDXZ": "0x00403df0",
     "?BSsprintf@@YAHPADIPBDZZ": "0x00406d00",
     "?BSStringT_char_SPrintF@@YAHPAV?$BlackjackStringT@D@@PBDZZ": "0x00406f60",
@@ -100141,15 +100141,15 @@
     "?NiAVObject_Update@NiAVObject@@QAEXAAVNiUpdateData@@@Z": "0x00a59c60",
     "?BSAudio_GetSoundHandleByEditorName@BSAudio@@QAE?AVBSSoundHandle@@PBDI@Z": "0x00ad7550",
     "?GetFieldAt210@CasinoUpdate@@QAEHXZ": "0x00737e30",
-    "?HasFlag@BlackjackUpdate@@QAE_NH@Z": "0x00734d30",
+    "?BlackJackMenu_IsFlagSet@BlackjackUpdate@@QAE_NH@Z": "0x00734d30",
     "?BlackJackMenu_ClearDeckHighlight@BlackjackUpdate@@QAEXXZ": "0x00739ad0",
     "?Play@BSSoundHandle@@QAE_N_N@Z": "0x00ad8830",
     "?SetFlag@BlackjackUpdate@@QAEXH_N@Z": "0x00734d50",
     "?SetTraitFloat@Tile@@QAEXHM@Z": "0x00a01290",
-    "?UncullCardObjects@BlackjackUpdate@@QAEXXZ": "0x00738270",
+    "?BlackJackMenu_ResetCardAlpha@BlackjackUpdate@@QAEXXZ": "0x00738270",
     "?BlackJackMenu_SetBetTiles@@YAX_N@Z": "0x00738cc0",
     "?BlackJackMenu_UpdateTileAlpha@BlackjackUpdate@@QAEXH@Z": "0x00738560",
-    "?UpdateCulledNodes@BlackjackUpdate@@QAEXXZ": "0x00737e50",
+    "?UpdateCardAlpha@BlackjackUpdate@@QAEXXZ": "0x00737e50",
     "?BlackJackMenu_UpdateEarningsString@BlackjackUpdate@@QAEXXZ": "0x0073ab40",
     "?endTime@?CI@??BlackJackMenu_DoIdle@BlackjackUpdate@@QAEXXZ@4MA": "0x011d90d8",
     "?g_011d9098@@3VGO@@A": "0x011d9098",
@@ -118222,12 +118222,12 @@
    "functions": [
     {
      "address": "0x007b8f30",
-     "symbol": "?GetMenuID_007b8f30@RouletteMenu@@QAEHXZ",
+     "symbol": "?RouletteMenu_GetClass@RouletteMenu@@QAEHXZ",
      "size": 16
     },
     {
      "address": "0x007b8f40",
-     "symbol": "?SetTile@RouletteMenu@@QAEXHPAVTile@@@Z",
+     "symbol": "?AttachTileByID@RouletteMenu@@QAEXHPAVTile@@@Z",
      "size": 38
     },
     {
@@ -118267,7 +118267,7 @@
     },
     {
      "address": "0x007bbcf0",
-     "symbol": "?RouletteMenu_DrawScene@fnv_007bbcf0@@YAXXZ",
+     "symbol": "?RouletteMenu_Draw3DElements@fnv_007bbcf0@@YAXXZ",
      "size": 301
     },
     {
@@ -118277,32 +118277,32 @@
     },
     {
      "address": "0x007bc820",
-     "symbol": "?RouletteMenu_GetMenuID_@@YAHXZ",
+     "symbol": "?RouletteMenu_GetClassStatic@@YAHXZ",
      "size": 10
     },
     {
      "address": "0x007bc830",
-     "symbol": "?HasAllTiles@RouletteMenu@@QAEDXZ",
+     "symbol": "?IsWellFormedMenu@RouletteMenu@@QAEDXZ",
      "size": 58
     },
     {
      "address": "0x007bc870",
-     "symbol": "?HandleRouletteInput@RouletteMenu@@QAEXHPAVTile@@@Z",
+     "symbol": "?RouletteMenu_DoClick@RouletteMenu@@QAEXHPAVTile@@@Z",
      "size": 2604
     },
     {
      "address": "0x007bd2a0",
-     "symbol": "?DoIdle_007bd2a0@RouletteMenu@@QAEXXZ",
+     "symbol": "?RouletteMenu_DoIdle@RouletteMenu@@QAEXXZ",
      "size": 6752
     },
     {
      "address": "0x007bed00",
-     "symbol": "?DoEnter_007bed00@RouletteMenu@@QAEXHPAVTile@@@Z",
+     "symbol": "?RouletteMenu_DoEnter@RouletteMenu@@QAEXHPAVTile@@@Z",
      "size": 45
     },
     {
      "address": "0x007bed30",
-     "symbol": "?SetTileValue@RouletteMenu@@QAEXHPAVTile@@@Z",
+     "symbol": "?RouletteMenu_DoLeave@RouletteMenu@@QAEXHPAVTile@@@Z",
      "size": 49
     },
     {
@@ -118317,12 +118317,12 @@
     },
     {
      "address": "0x007bf480",
-     "symbol": "?ResetSlotTransform@RouletteMenu@@QAEXH@Z",
+     "symbol": "?HideBetChip@RouletteMenu@@QAEXH@Z",
      "size": 169
     },
     {
      "address": "0x007bf530",
-     "symbol": "?IsEyesListBelowThreshold@RouletteMenu@@QAE_NH@Z",
+     "symbol": "?IsBetChipHidden@RouletteMenu@@QAE_NH@Z",
      "size": 53
     },
     {
@@ -118379,13 +118379,13 @@
     "?SetBetChip@Setup@@QAEXXZ": "0x007bf840",
     "?FUN_00ad8830@BSSoundHandle@@QAE_N_N@Z": "0x00ad8830",
     "?GetSoundHandleByEditorID@BSAudio@@QAE?AUBSSoundHandleEx@@PBDI@Z": "0x00ad7550",
-    "?HandleRouletteInput@RouletteState@@QAEXHPAUTile@@@Z": "0x007bc870",
-    "?HasAllTiles@MenuMethods@@QAEEXZ": "0x007bc830",
+    "?RouletteMenu_DoClick@RouletteState@@QAEXHPAUTile@@@Z": "0x007bc870",
+    "?IsWellFormedMenu@MenuMethods@@QAEEXZ": "0x007bc830",
     "?Prepare3DElements@MenuMethods@@QAEXXZ": "0x007b94c0",
     "?Prepare3DElements@Setup@@QAEXXZ": "0x007b94c0",
     "?PrepareBetTiles@Setup@@QAEXXZ": "0x007b9c40",
-    "?IsEyesListBelowThreshold@FUN_007bf530_shell@@QAE_NH@Z": "0x007bf530",
-    "?ResetSlotTransform@RouletteRemoveHelper@@QAEXH@Z": "0x007bf480",
+    "?IsBetChipHidden@FUN_007bf530_shell@@QAE_NH@Z": "0x007bf530",
+    "?HideBetChip@RouletteRemoveHelper@@QAEXH@Z": "0x007bf480",
     "?ShiftWheelTexture@RouletteMenuX@fnv_007bd2a0@@QAEXH@Z": "0x007bf570",
     "?Set@BetTile@@QAEXHPBD_N@Z": "0x00a01350",
     "?Set@Tile@fnv_007bed00@@QAEXHM_N@Z": "0x00a012d0",
@@ -118393,14 +118393,14 @@
     "?Set@TileValue@@QAEXHH@Z": "0x00700320",
     "?Set@Tile_StandIn@fnv_007bed30@@QAEXHM_N@Z": "0x00a012d0",
     "?SetLocalTranslate@NiNode@fnv_007bf480@@QAEXMMM@Z": "0x004bc1f0",
-    "?SetTile@RouletteMenu@@QAEXHPAUTile@@@Z": "0x007b8f40",
-    "?SetTileValue@FUN_007bed30_shell@fnv_007bed30@@QAEXHPAUTile@@@Z": "0x007bed30",
+    "?AttachTileByID@RouletteMenu@@QAEXHPAUTile@@@Z": "0x007b8f40",
+    "?RouletteMenu_DoLeave@FUN_007bed30_shell@fnv_007bed30@@QAEXHPAUTile@@@Z": "0x007bed30",
     "?SetTraitAndReset@TileValue@@QAEXHM@Z": "0x00a01290",
     "?SetTraitAndReset@TileX@fnv_007bd2a0@@QAEXHM@Z": "0x00a01290",
     "?Update@RouletteObject@@QAEXABUNiUpdateData@@@Z": "0x00a59c60",
     "?UpdateEarningsString@RouletteBetMenu@@QAEXXZ": "0x007bf9e0",
     "?UpdateEarningsString@RouletteMenuX@fnv_007bd2a0@@QAEXXZ": "0x007bf9e0",
-    "?$S1@?1??DoIdle_007bd2a0@RouletteMenu@@QAEXXZ@4IA": "0x011da914",
+    "?$S1@?1??RouletteMenu_DoIdle@RouletteMenu@@QAEXXZ@4IA": "0x011da914",
     "??0B006815c0@@QAE@XZ": "0x006815c0",
     "??0BSSoundHandle@@QAE@XZ": "0x0041a250",
     "??0BSString@@QAE@XZ": "0x004037b0",
@@ -118437,7 +118437,7 @@
     "??_7FUN_007e6780@@6B@": "0x010779bc",
     "??_GAnimation@RouletteCleanup@@QAEPAXI@Z": "0x004702f0",
     "??_M@YGXPAXIHP6EX0@Z@Z": "0x00ec5fce",
-    "??__FkSpinSound@?1??DoIdle_007bd2a0@RouletteMenu@@QAEXXZ@YAXXZ": "0x00fd80d0",
+    "??__FkSpinSound@?1??RouletteMenu_DoIdle@RouletteMenu@@QAEXXZ@YAXXZ": "0x00fd80d0",
     "?AddEight@FUN_006317a0_shell@@QAEPAPAXPAXHMH@Z": "0x006317a0",
     "?AddObject@TESContainer@@QAEXPAVTESForm@@HPAVContainerItemExtra@@@Z": "0x004818e0",
     "?SetTileTextAlpha@RouletteMenu@@QAEXHM@Z": "0x007bf710",
@@ -118616,13 +118616,13 @@
     "?TESCasino_GetChipType@CasinoX@fnv_007bd2a0@@QAEPAUFormX@2@XZ": "0x007316d0",
     "?NiTPointerListBase_NiTPointerAllocator_unsigned_int_Tile_GetHead@FUN_0073ac90_shell@@QAEPAHXZ": "0x0073ac90",
     "?FUN_007b9020@RouletteMenu@@QAEXXZ": "0x007b9020",
-    "?RouletteMenu_GetMenuID_@@YAHXZ": "0x007bc820",
+    "?RouletteMenu_GetClassStatic@@YAHXZ": "0x007bc820",
     "?SetBet@RouletteMenu@@QAE_NH@Z": "0x007bed70",
     "?GetBetIndex@RouletteMenu@@QAEHXZ": "0x007bf390",
     "?SpinWheel@RouletteMenu@@QAEXXZ": "0x007bf670",
     "?ResetBetChips@RouletteMenu@@QAEXXZ": "0x007bf7a0",
     "?SetBetChip@RouletteMenu@@QAEXXZ": "0x007bf840",
-    "?BlackJackMenu_SetupCamera@RouletteMenu@@QAEPAVNiNode@@XZ": "0x007c2180",
+    "?BlackJackMenu_Create3DCamera@RouletteMenu@@QAEPAVNiNode@@XZ": "0x007c2180",
     "?RaceSexMenu_GetProjectorFile@RoulettemenuInterfaceView@fnv_007bbcf0@@QAEPAXXZ": "0x007fd640",
     "?FUN_008256d0@Animation@RouletteCleanup@@QAE_NXZ": "0x008256d0",
     "?FUN_008256d0@BetList@@QAE_NXZ": "0x008256d0",
@@ -118675,7 +118675,7 @@
     "?GetSize@BSSimpleListTESRaceSize@@QAEHXZ": "0x005ae380",
     "?GetSoundHandleByEditorID@RouletteAudio@@QAE?AVBSSoundHandle@@PBDI@Z": "0x00ad7550",
     "?GetTESEyesList@TESDataHandler@@QAEPAV?$BSSimpleList@PAVTESEyes@@@@XZ": "0x0043c490",
-    "?HasAllTiles@RouletteMenu@@QAEDXZ": "0x007bc830",
+    "?IsWellFormedMenu@RouletteMenu@@QAEDXZ": "0x007bc830",
     "?PrepareBetTiles@RouletteMenu@@QAEXXZ": "0x007b9c40",
     "?IsEmpty@BSSimpleListTESRaceSize@@QAE_NXZ": "0x008256d0",
     "?Length@NiPoint3@@QAEMXZ": "0x00457990",
@@ -118684,7 +118684,7 @@
     "?Play@BSSoundHandle@@QAE_N_N@Z": "0x00ad8830",
     "?QueueUIMessage@@YA_NPBDH00M_N@Z": "0x007052f0",
     "?RemoveBet@RouletteMenu@@QAE_NH@Z": "0x007bf150",
-    "?ResetSlotTransform@RouletteMenu@@QAEXH@Z": "0x007bf480",
+    "?HideBetChip@RouletteMenu@@QAEXH@Z": "0x007bf480",
     "?ShiftWheelTexture@RouletteMenu@@QAEXH@Z": "0x007bf570",
     "?Set@Tile@@QAEXHH@Z": "0x00700320",
     "?Set@Tile@@QAEXHM_N@Z": "0x00a012d0",
@@ -118722,7 +118722,7 @@
     "?g_011db5ec_arg1@fnv_007bbcf0@@3MB": "0x01030ff4",
     "?g_011e0218_arg1@fnv_007bed30@@3MB": "0x0104ef80",
     "?g_modelLoader@@3PAUModelLoader@@A": "0x011c3b3c",
-    "?kSpinSound@?1??DoIdle_007bd2a0@RouletteMenu@@QAEXXZ@4VBSSoundHandle@@A": "0x011da908",
+    "?kSpinSound@?1??RouletteMenu_DoIdle@RouletteMenu@@QAEXXZ@4VBSSoundHandle@@A": "0x011da908",
     "?runtimeFloatSettingDefault898@fnv_007bf480@@3MB": "0x0102caf8",
     "?strcpy_s@RouletteStrings@@YAHPADIPBD@Z": "0x00406d30",
     "@__security_check_cookie@4": "0x00ec408c",
@@ -118731,10 +118731,10 @@
     "__ehhandler$??0FUN_007b8fa0@@QAE@XZ": "0x00eeaa58",
     "__ehhandler$??0FUN_007e6780@@QAE@XZ": "0x00f0f401",
     "__ehhandler$??1FUN_007b9020@RouletteCleanup@@UAE@XZ": "0x00f0da28",
-    "__ehhandler$?RouletteMenu_DrawScene@fnv_007bbcf0@@YAXXZ": "0x00f099d8",
+    "__ehhandler$?RouletteMenu_Draw3DElements@fnv_007bbcf0@@YAXXZ": "0x00f099d8",
     "__ehhandler$?RouletteMenu_Create@@YAPAVTile@@PAURoulettePlayerStandIn@@HHH@Z": "0x00f0db2a",
-    "__ehhandler$?DoIdle_007bd2a0@RouletteMenu@@QAEXXZ": "0x00f0dc08",
-    "__ehhandler$?HandleRouletteInput@RouletteMenu@@QAEXHPAVTile@@@Z": "0x00f0db78",
+    "__ehhandler$?RouletteMenu_DoIdle@RouletteMenu@@QAEXXZ": "0x00f0dc08",
+    "__ehhandler$?RouletteMenu_DoClick@RouletteMenu@@QAEXHPAVTile@@@Z": "0x00f0db78",
     "__ehhandler$?Prepare3DElements@RouletteMenu@@QAEXXZ": "0x00f0da86",
     "__ehhandler$?PrepareBetTiles@RouletteMenu@@QAEXXZ": "0x00f0dabb",
     "__real@0000000000000000": "0x01012060",
@@ -118899,7 +118899,7 @@
     "?FUN_008256d0@BetList@@QAE_NXZ": "0x008256d0",
     "?BSAudio_GetSoundHandleByEditorName@BSAudio@@QAE?AVBSSoundHandle@@PBDI@Z": "0x00ad7550",
     "?GetSingleton@BSAudio@@SAPAV1@XZ": "0x00453a70",
-    "?IsEyesListBelowThreshold@RouletteMenu@@QAE_NH@Z": "0x007bf530",
+    "?IsBetChipHidden@RouletteMenu@@QAE_NH@Z": "0x007bf530",
     "?Play@BSSoundHandle@@QAE_N_N@Z": "0x00ad8830",
     "?SetTraitFloat@Tile@@QAEXHM@Z": "0x00a01290",
     "?fnv_zlib_memset@@YAPAXPAXHH@Z": "0x00ec61c0",
@@ -119160,12 +119160,12 @@
    "functions": [
     {
      "address": "0x007c0800",
-     "symbol": "?GetMenuID_007c0800@SlotMachineMenu@@QAEHXZ",
+     "symbol": "?SlotMachineMenu_GetClass@SlotMachineMenu@@QAEHXZ",
      "size": 16
     },
     {
      "address": "0x007c0810",
-     "symbol": "?SetTile@SlotMachineMenu@@QAEXHPAVTile@@@Z",
+     "symbol": "?AttachTileByID@SlotMachineMenu@@QAEXHPAVTile@@@Z",
      "size": 41
     },
     {
@@ -119185,12 +119185,12 @@
     },
     {
      "address": "0x007c1440",
-     "symbol": "?SlotMachineMenu_GetMenuID_0@@YAHXZ",
+     "symbol": "?SlotMachineMenu_GetClassStatic@@YAHXZ",
      "size": 10
     },
     {
      "address": "0x007c1450",
-     "symbol": "?HasAllTenTiles@SlotMachineMenu@@QAEDXZ",
+     "symbol": "?IsWellFormedMenu@SlotMachineMenu@@QAEDXZ",
      "size": 61
     },
     {
@@ -119215,12 +119215,12 @@
     },
     {
      "address": "0x007c2460",
-     "symbol": "?DoClick_007c2460@SlotMachineMenu@@QAEXHPAX@Z",
+     "symbol": "?SlotMachineMenu_DoClick@SlotMachineMenu@@QAEXHPAX@Z",
      "size": 2060
     },
     {
      "address": "0x007c2c70",
-     "symbol": "?Update@SlotMachineMenu@@QAEXXZ",
+     "symbol": "?SlotMachineMenu_DoIdle@SlotMachineMenu@@QAEXXZ",
      "size": 5184
     },
     {
@@ -119235,7 +119235,7 @@
     },
     {
      "address": "0x007c56e0",
-     "symbol": "?SelectSpinResults@SlotMachineMenu@@QAEXXZ",
+     "symbol": "?SpinReels@SlotMachineMenu@@QAEHXZ",
      "size": 119
     },
     {
@@ -119245,28 +119245,28 @@
     },
     {
      "address": "0x007c58f0",
-     "symbol": "?AdjustReels@SlotMachineMenu@@QAE_NH@Z",
+     "symbol": "?ApplyLuck@SlotMachineMenu@@QAE_NH@Z",
      "size": 1392
     },
     {
      "address": "0x007c5e60",
-     "symbol": "?UpdateTileText@SlotMachineMenu@@QAEXXZ",
+     "symbol": "?UpdateEarningsString@SlotMachineMenu@@QAEXXZ",
      "size": 336
     }
    ],
    "symbols": {
     "??1SoundPlaybackHandle@@QAE@XZ": "0x00483710",
-    "?AdjustReels@SlotsMenu@fnv_007c2460@@QAE_NH@Z": "0x007c58f0",
-    "?SelectSpinResults@SlotsMenu@fnv_007c2460@@QAEHXZ": "0x007c56e0",
+    "?ApplyLuck@SlotsMenu@fnv_007c2460@@QAE_NH@Z": "0x007c58f0",
+    "?SpinReels@SlotsMenu@fnv_007c2460@@QAEHXZ": "0x007c56e0",
     "?InterpretSpin@SlotsMenu@fnv_007c2460@@QAEHXZ": "0x007c5760",
     "?Prepare3DElements@MenuW7@@QAEXXZ": "0x007c1af0",
     "?SetupActiveReels@SlotMachineAssets@@QAE_NXZ": "0x007c16b0",
     "?InitializeCasinoData@SlotMachineAssets@@QAE_NXZ": "0x007c1490",
     "?Play@Sound@@QAE_N_N@Z": "0x00ad8830",
-    "?SetTile@SlotMachineMenu@fnv_007c0810@@QAEXHPAUTile@2@@Z": "0x007c0810",
-    "?SpinResult@SlotMenu@fnv_007c2c70@@QAEHXZ": "0x007c5760",
-    "?Update@SlotMenu@fnv_007c2c70@@QAEXXZ": "0x007c2c70",
-    "?UpdateTileText@GameMenu@fnv_007c0a40@@QAEXXZ": "0x007c5e60",
+    "?AttachTileByID@SlotMachineMenu@fnv_007c0810@@QAEXHPAUTile@2@@Z": "0x007c0810",
+    "?InterpretSpin@SlotMenu@fnv_007c2c70@@QAEHXZ": "0x007c5760",
+    "?SlotMachineMenu_DoIdle@SlotMenu@fnv_007c2c70@@QAEXXZ": "0x007c2c70",
+    "?UpdateEarningsString@GameMenu@fnv_007c0a40@@QAEXXZ": "0x007c5e60",
     "??0?$BSStringT@D@@QAE@XZ": "0x004037b0",
     "??0CapsChange@fnv_007c2c70@@QAE@XZ": "0x00481610",
     "??0FUN_00733f50@fnv_007c0a40@@QAE@XZ": "0x00733f50",
@@ -119295,10 +119295,10 @@
     "??_7SlotMachineMenu@@6B@": "0x010764dc",
     "??_M@YGXPAXIHP6EX0@Z@Z": "0x00ec5fce",
     "?Activate@Anim@fnv_007c2c70@@QAEXPAUAnimSeq@2@HHMMH@Z": "0x0047aab0",
-    "?AdjustReels@SlotMachineMenu@@QAE_NH@Z": "0x007c58f0",
+    "?ApplyLuck@SlotMachineMenu@@QAE_NH@Z": "0x007c58f0",
     "?Apply@CapsChange@fnv_007c2c70@@QAEXPAUDataHandler@2@H@Z": "0x004821a0",
     "?BSStringLength@@YAIPBD@Z": "0x0044a670",
-    "?CloseSlots@fnv_007c2c70@@YAXXZ": "0x007c2420",
+    "?SlotMachineMenu_Close@fnv_007c2c70@@YAXXZ": "0x007c2420",
     "?DAT_01012058@@3QBDB": "0x01012058",
     "?DAT_010162c0@fnv_007c0a40@@3MA": "0x010162c0",
     "?DAT_01025cc4@fnv_007c0a40@@3QBDB": "0x01025cc4",
@@ -119412,12 +119412,12 @@
     "?FUN_00726070@RecordList@fnv_007c0a40@@QAEPAU12@XZ": "0x00726070",
     "?FUN_00726c60@RecordList@fnv_007c0a40@@QAEXPAPAUFUN_00733f50@2@@Z": "0x00726c60",
     "?TESCasino_GetChipType@Casino@fnv_007c0a40@@QAEPAXXZ": "0x007316d0",
-    "?SlotMachineMenu_GetMenuID_0@@YAHXZ": "0x007c1440",
-    "?HasAllTenTiles@SlotMachineMenu@@QAEDXZ": "0x007c1450",
-    "?BlackJackMenu_SetupCamera@SlotMachineMenu@@QAEPAXXZ": "0x007c2180",
-    "?SlotMachineMenu_SetShouldExit@@YAXXZ": "0x007c2420",
-    "?SlotMachineMenu_SetShouldExit@fnv_007c0a40@@YAXXZ": "0x007c2420",
-    "?SlotMachineMenu_SetShouldExit@fnv_007c2460@@YAXXZ": "0x007c2420",
+    "?SlotMachineMenu_GetClassStatic@@YAHXZ": "0x007c1440",
+    "?IsWellFormedMenu@SlotMachineMenu@@QAEDXZ": "0x007c1450",
+    "?BlackJackMenu_Create3DCamera@SlotMachineMenu@@QAEPAXXZ": "0x007c2180",
+    "?SlotMachineMenu_Close@@YAXXZ": "0x007c2420",
+    "?SlotMachineMenu_Close@fnv_007c0a40@@YAXXZ": "0x007c2420",
+    "?SlotMachineMenu_Close@fnv_007c2460@@YAXXZ": "0x007c2420",
     "?SwapBackfacingTextures@SlotMachineMenu@@QAEXXZ": "0x007c40b0",
     "?SwapFrontfacingTextures@SlotMachineMenu@@QAEXXZ": "0x007c4d70",
     "?InterpretSpin@SlotMachineMenu@@QAEHXZ": "0x007c5760",
@@ -119491,7 +119491,6 @@
     "?Play@BSSoundHandle@@QAE_N_N@Z": "0x00ad8830",
     "?PrintfString@?$BSStringT@D@@QAAHPBDZZ": "0x00406f60",
     "?QueueUIMessage@@YA_NPBDH00M_N@Z": "0x007052f0",
-    "?RandomizeSlotReels@@YIHPAVSlotMachineMenu@@@Z": "0x007c56e0",
     "?Refresh@SlotMachineMenu@@QAEXXZ": "0x00a1d910",
     "?Set@ColorList@fnv_007c2c70@@QAEXHPAVNiUpdateData@@@Z": "0x00a59c60",
     "?Set@Tile@@QAEXHPBD_N@Z": "0x00a01350",
@@ -119506,14 +119505,12 @@
     "?SetTraitAndReset@SlotsTile@fnv_007c2460@@QAEXHM@Z": "0x00a01290",
     "?Show@ProgressObj@fnv_007c2c70@@QAEXH@Z": "0x0060c9c0",
     "?ShowMessage@fnv_007c2c70@@YAXPBDH0PAUInvItem@1@MH@Z": "0x007052f0",
-    "?SpinResult@SlotMachineMenu@@QAEHXZ": "0x007c5760",
     "?StartSpin@SlotMachineMenu@@QAEXXZ": "0x007c40b0",
     "?StopReels@SlotMachineMenu@@QAEXXZ": "0x007c4d70",
     "?String@?$BSStringT@D@@QBEPBDXZ": "0x00559450",
     "?Type@ReelProperty@fnv_007c4d70@@QAEHXZ": "0x00441110",
     "?UpdateCameraFrustum@@YAXPAVAnimIdle@@M@Z": "0x00709d50",
-    "?UpdateReels@SlotMachineMenu@@QAEXXZ": "0x007c5e60",
-    "?UpdateTileText@SlotMachineMenu@@QAEXXZ": "0x007c5e60",
+    "?UpdateEarningsString@SlotMachineMenu@@QAEXXZ": "0x007c5e60",
     "?_FUN_004b7210@@YAPAUMgr_00733500@@XZ": "0x004b7210",
     "?_sprintf_s@@YAHPADIPBDZZ": "0x00406d00",
     "?g_011d3e08@@3UGlobalObject_0040c150@@A": "0x011d3e08",
@@ -119528,10 +119525,10 @@
     "__ehhandler$??1SlotMachineMenu@@UAE@XZ": "0x00f0dd40",
     "__ehhandler$?SlotMachineMenu_Create@fnv_007c0a40@@YAPAUGameTile@1@PADHHH@Z": "0x00f0dda5",
     "__ehhandler$?SlotMachineMenu_Draw3DElements@@YAXXZ": "0x00f099d8",
-    "__ehhandler$?DoClick_007c2460@SlotMachineMenu@@QAEXHPAX@Z": "0x00f0dee1",
+    "__ehhandler$?SlotMachineMenu_DoClick@SlotMachineMenu@@QAEXHPAX@Z": "0x00f0dee1",
     "__ehhandler$?Prepare3DElements@SlotMachineMenu@@QAEXXZ": "0x00f0de5c",
     "__ehhandler$?SetupActiveReels@SlotMachineMenu@@QAE_NXZ": "0x00f0dddb",
-    "__ehhandler$?Update@SlotMachineMenu@@QAEXXZ": "0x00f0df6a",
+    "__ehhandler$?SlotMachineMenu_DoIdle@SlotMachineMenu@@QAEXXZ": "0x00f0df6a",
     "__real@0000000000000000": "0x01012060",
     "__real@3fc90fdb": "0x0101ff38",
     "__real@3fd0000000000000": "0x010290b0",
@@ -575398,7 +575395,7 @@
     "?FUN_0071f930@FUN_0071f900_Class@fnv_0071f900@@QAEXXZ": "0x0071f930",
     "?FUN_0071fb60@FUN_0071fb30_Class@@QAEXXZ": "0x0071fb60",
     "?FUN_00726070@MenuActor@@QAEPAUMenuComponent@@XZ": "0x00726070",
-    "?BlackJackMenu_DrawScene@@YAXXZ": "0x00733500",
+    "?BlackJackMenu_Draw3DElements@@YAXXZ": "0x00733500",
     "?FUN_00740f30_callee@@YAXXZ": "0x00740f30",
     "?NiTListBase_DFALL_NiTListItem_BSAnimGroupSequence_const_BSAnimGroupSequence_const_IsEmpty@ArrHelper@@QBE_NXZ": "0x0076b610",
     "?HUDMainMenu_ClearGunScope@@YAXXZ": "0x0077f270",
@@ -575406,7 +575403,7 @@
     "?LockPickMenu_Draw3DElements@@YAXXZ": "0x0078e7c0",
     "?MapMenu_SetRootMapSpace@@YAXH@Z": "0x007a1880",
     "?MessageMenu_ProcessYesToAll@@YAXXZ": "0x007aa5c0",
-    "?RouletteMenu_DrawScene@@YAXXZ": "0x007bbcf0",
+    "?RouletteMenu_Draw3DElements@@YAXXZ": "0x007bbcf0",
     "?SlotMachineMenu_Draw3DElements@@YAXXZ": "0x007c19c0",
     "?StatsMenu_StatusEffectList_Flush@FUN_0071f600@@QAEXXZ": "0x007e07f0",
     "?Main_GetControls@MenuFrameProvider@@QAEPAUMenuFrame@@XZ": "0x00877720",

@@ -1183,14 +1183,14 @@ FUN_00700560::FUN_00700560(void* ausSize, void* b)
     }
 }
 
-void __cdecl BlackJackMenu_DrawScene();
+void __cdecl BlackJackMenu_Draw3DElements();
 
 // @fnv 0x00709b10
 // src: COMMUNITY 0x00709b10
 // pdb: Interface::DrawBlackJackMenu3D | Interface.obj | debug, upstream name already matches, high
 void __cdecl Interface_DrawBlackJackMenu3D()
 {
-    BlackJackMenu_DrawScene();
+    BlackJackMenu_Draw3DElements();
 }
 
 struct GlobalObject_0048f200
@@ -1371,14 +1371,14 @@ void __cdecl Interface_DrawSlotMachineMenu3D()
     SlotMachineMenu_Draw3DElements();
 }
 
-void RouletteMenu_DrawScene();
+void RouletteMenu_Draw3DElements();
 
 // @fnv 0x00709b20
 // src: COMMUNITY 0x00709b20
 // pdb: Interface::DrawRouletteMenu3D | Interface.obj | debug, upstream name already matches, high
 void Interface_DrawRouletteMenu3D()
 {
-    RouletteMenu_DrawScene();
+    RouletteMenu_Draw3DElements();
 }
 
 void __cdecl FUN_00740f30_callee(void);

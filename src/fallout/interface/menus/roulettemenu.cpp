@@ -55,15 +55,18 @@ public:
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // @fnv 0x007b8f30
-// src: COMMUNITY 0x007b8f30
-int RouletteMenu::GetMenuID_007b8f30()
+// src: XBOX_RETAIL_PDB 0x007b8f30 (was COMMUNITY)
+// pdb: RouletteMenu::GetClass | RouletteMenu.obj | retail, function body compared, high
+int RouletteMenu::RouletteMenu_GetClass()
 {
     return 0x43a;
 }
 
 // Stores tile into the slot at index id when id is in [0, 11).
 // @fnv 0x007b8f40
-void RouletteMenu::SetTile(int aiIndex, Tile* tile)
+// src: XBOX_RETAIL_PDB 0x007b8f40
+// pdb: RouletteMenu::AttachTileByID | RouletteMenu.obj | retail, function body compared, high
+void RouletteMenu::AttachTileByID(int aiIndex, Tile* tile)
 {
     if (aiIndex >= 0 && aiIndex < 11)
     {
@@ -89,8 +92,9 @@ void* __thiscall RouletteMenu::Destroy(unsigned int flags)
 
 
 // @fnv 0x007bc820
-// src: COMMUNITY 0x007bc820
-int __cdecl RouletteMenu_GetMenuID_()
+// src: XBOX_DEBUG_PDB 0x007bc820 (was COMMUNITY)
+// pdb: RouletteMenu::GetClassStatic | RouletteMenu.obj | debug, function body compared, high
+int __cdecl RouletteMenu_GetClassStatic()
 {
     return 0x43a;
 }
@@ -107,10 +111,10 @@ void* __cdecl InterfaceManager_GetSingleton(void);
 }
 
 // @fnv 0x007bed00
-// src: XBOX_PDB 0x007bed00
-// pdb: RouletteMenu::DoEnter | RouletteMenu.obj | debug, vtable slot, medium
+// src: XBOX_RETAIL_PDB 0x007bed00 (was XBOX_PDB)
+// pdb: RouletteMenu::DoEnter | RouletteMenu.obj | retail, function body compared, high
 // pdb params: aiID, apTarget
-void RouletteMenu::DoEnter_007bed00(int aiID, Tile* apTarget)
+void RouletteMenu::RouletteMenu_DoEnter(int aiID, Tile* apTarget)
 {
     using fnv_007bed00::Proc_S;
     using fnv_007bed00::InterfaceManager_GetSingleton;
@@ -181,7 +185,9 @@ void FUN_007b9000_shell::DestroyFields_007b9000()
 
 // Checks the 11 Tile pointers starting at offset 0x2c and returns 1 only if all are non-null, otherwise 0.
 // @fnv 0x007bc830
-char RouletteMenu::HasAllTiles()
+// src: XBOX_DEBUG_PDB 0x007bc830
+// pdb: RouletteMenu::IsWellFormedMenu | RouletteMenu.obj | debug, function body compared, high
+char RouletteMenu::IsWellFormedMenu()
 {
     for (int i = 0; i < 11; ++i)
         if (!((Tile**)((char*)this + 0x2c))[i])
@@ -191,11 +197,12 @@ char RouletteMenu::HasAllTiles()
 
 
 extern double DAT_01076340;
-// Returns true if the TESEyes list value for the given index is less than DAT_01076340, otherwise false.
+// A bet chip is hidden while it is parked under the table: HideBetChip moves it to z = -5, and this tests for z below -3.
 // @fnv 0x007bf530
-// pdb: RouletteMenu::IsBetChipHidden | RouletteMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_DEBUG_PDB 0x007bf530
+// pdb: RouletteMenu::IsBetChipHidden | RouletteMenu.obj | debug, function body compared, high
 // pdb params: aiIndex
-bool RouletteMenu::IsEyesListBelowThreshold(int aiIndex)
+bool RouletteMenu::IsBetChipHidden(int aiIndex)
 {
     if (*reinterpret_cast<float*>(reinterpret_cast<char*>(reinterpret_cast<TESDataHandler**>(&m_pRouletteWheel)[aiIndex]->GetTESEyesList()) + 8) < DAT_01076340)
         return true;
@@ -237,9 +244,10 @@ Proc_S* __cdecl _FUN_004b7210();
 }
 
 // @fnv 0x007bed30
-// pdb: RouletteMenu::DoLeave | RouletteMenu.obj | debug, vtable slot, medium
+// src: XBOX_RETAIL_PDB 0x007bed30
+// pdb: RouletteMenu::DoLeave | RouletteMenu.obj | retail, function body compared, high
 // pdb params: aiID, apTarget
-void RouletteMenu::SetTileValue(int, Tile*)
+void RouletteMenu::RouletteMenu_DoLeave(int, Tile*)
 {
     using fnv_007bed30::g_011e0218_arg1;
     using fnv_007bed30::Proc_S;
@@ -366,10 +374,11 @@ struct BSSimpleListTESRaceSize
 void __cdecl FUN_004d5c60(int);
 // When unk0028 is 4, handles roulette input id 3-8: adjusts unk3fe8 bet, updates tile values and calls ApplyValueToChain with alpha values.
 // @fnv 0x007bc870
+// src: XBOX_RETAIL_PDB 0x007bc870
 // pdb: RouletteMenu::DoClick | RouletteMenu.obj | retail, string-set bridge, high
 // pdb params: aiID, apTarget
 // pdb locals: i, iTempBet
-void RouletteMenu::HandleRouletteInput(int aiID, Tile* apTarget)
+void RouletteMenu::RouletteMenu_DoClick(int aiID, Tile* apTarget)
 {
     if (unk0028 == 4)
     {
@@ -1097,7 +1106,7 @@ void RouletteMenu::Prepare3DElements()
         NiTimeController_StartAnimations(reinterpret_cast<Scene*&>(m_pRouletteWheel));
     }
     if (!g_011da8d0.Modelloader_GetReferencedThis())
-        g_011da8d0 = reinterpret_cast<Scene*>(BlackJackMenu_SetupCamera());
+        g_011da8d0 = reinterpret_cast<Scene*>(BlackJackMenu_Create3DCamera());
     FUN_00450b80(1)->Attach((*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis(), true);
     float radius = (*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis()->NiAVObject_GetWorldBound()->FUN_0084d030() * 4.0;
     FUN_00450b80(1)->FUN_00b5ca70((*(SceneHolder*)&g_011da8a0).Modelloader_GetReferencedThis(), radius);
@@ -1143,8 +1152,9 @@ void* FUN_00450b80(int);
 void BSShaderUtil_AccumulateScene(void*, void*, Scene*);
 void FUN_00b6c0d0(void*, void*, int);
 // @fnv 0x007bbcf0
-// src: COMMUNITY 0x007bbcf0
-void RouletteMenu_DrawScene()
+// src: XBOX_RETAIL_PDB 0x007bbcf0 (was COMMUNITY)
+// pdb: RouletteMenu::Draw3DElements | RouletteMenu.obj | retail, function body compared, high
+void RouletteMenu_Draw3DElements()
 {
     NiXenonRenderer_GetRenderer()->RendererClearBufferHook(0, 4);
     Owner* pOwner = Main_GetWorldSceneGraph();
@@ -1433,7 +1443,7 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
         delete oldMenu;
     Tile* ui = list->CombatController_GetCombatState(DAT_01076254)->Tile_ReadFile();
     DAT_011da878 = static_cast<RouletteMenu*>(ui->Tile_GetMenu());
-    if (DAT_011da878 && ((MenuVirtual*)DAT_011da878)->GetID() == RouletteMenu_GetMenuID_())
+    if (DAT_011da878 && ((MenuVirtual*)DAT_011da878)->GetID() == RouletteMenu_GetClassStatic())
     {
         ((RouletteMenu*)DAT_011da878)->unk3ffc = bet;
         ((RouletteMenu*)DAT_011da878)->unk4000 = arg3;
@@ -1443,7 +1453,7 @@ Tile* __cdecl RouletteMenu_Create(RoulettePlayerStandIn* casino, int bet, int ar
         ((RouletteMenu*)DAT_011da878)->unk3FF4 = pPlayer->av.GetActorValueAsInteger(11);
         ((RouletteMenu*)DAT_011da878)->unk3fec = 0;
         DAT_011da878->FUN_00a1dc70(reinterpret_cast<TileMenu*>(ui), false);
-        if (!static_cast<unsigned char>(DAT_011da878->HasAllTiles()))
+        if (!static_cast<unsigned char>(DAT_011da878->IsWellFormedMenu()))
         {
             Warning_005b5e40(DAT_01076200);
             ((RouletteMenu*)DAT_011da878)->unk0028 = 5;
@@ -1533,7 +1543,7 @@ bool RouletteMenu::RemoveBet(int aiIndex)
         if (entryId == aiIndex)
         {
             unk3fec -= (*node->FUN_006815c0())->amount;
-            reinterpret_cast<RouletteMenu*>(this)->ResetSlotTransform((*node->FUN_006815c0())->objectIndex);
+            reinterpret_cast<RouletteMenu*>(this)->HideBetChip((*node->FUN_006815c0())->objectIndex);
             if (unk3fe4 == 10)
             {
                 unk3fe0 = (*node->FUN_006815c0())->objectIndex;
@@ -1575,9 +1585,10 @@ extern const float runtimeFloatSettingDefault898;
 }
 
 // @fnv 0x007bf480
-// pdb: RouletteMenu::HideBetChip | RouletteMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x007bf480
+// pdb: RouletteMenu::HideBetChip | RouletteMenu.obj | retail, function body compared, high
 // pdb params: aiIndex
-void RouletteMenu::ResetSlotTransform(int iSlot)
+void RouletteMenu::HideBetChip(int iSlot)
 {
     using fnv_007bf480::runtimeFloatSettingDefault898;
     reinterpret_cast<NiNode**>(&m_pRouletteWheel)[iSlot]->SetLocalTranslate(0.0f, 0.0f, runtimeFloatSettingDefault898);
@@ -1661,8 +1672,7 @@ struct Slot
 
 // @fnv 0x007bf390
 // src: XBOX_PDB 0x007bf390
-// pdb: RouletteMenu::RouletteMenu | RouletteMenu.obj | retail, object-file run extension, low
-// pdb note: debug build links it to RouletteMenu::GetBetIndex
+// pdb: RouletteMenu::GetBetIndex | RouletteMenu.obj | retail, function body compared, high
 int RouletteMenu::GetBetIndex()
 {
     using bf::Slot;
@@ -2434,10 +2444,10 @@ static bool s_bValidBet;
 }
 
 // @fnv 0x007bd2a0
-// src: XBOX_PDB 0x007bd2a0
+// src: XBOX_RETAIL_PDB 0x007bd2a0 (was XBOX_PDB)
 // pdb: RouletteMenu::DoIdle | RouletteMenu.obj | retail, unique string literal, high
 // pdb locals: ielaspedMillis, iyAxis, fyAxisRatio, bisMenuOnTop, iDebugAxis, fxAxisRatio, ixAxis, cimaxAxisValue, i, pstring, tempcont, pScript, UpdateData1, loc, iWinningLevel, totalWon, winmsg, iMax, iCurrentWinnings, betInfo, betindex, won, valueList, movementDamper ...
-void RouletteMenu::DoIdle_007bd2a0()
+void RouletteMenu::RouletteMenu_DoIdle()
 {
     using fnv_007bd2a0::InterfaceMgr;
     using fnv_007bd2a0::InterfaceManager_GetSingleton;
