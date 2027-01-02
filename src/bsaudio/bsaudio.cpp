@@ -258,9 +258,9 @@ void* __cdecl InterfaceManager_GetSingleton();
 extern int DAT_011da9a4;
 // If DAT_011da9a4 is set, stores 7 at offset 0x28 and calls Set(0xfa9, 255.0f, true) on the next TESResponse tile.
 // @fnv 0x007c2420
-// src: COMMUNITY 0x007c2420
-// pdb: SlotMachineMenu::Close | SlotMachineMenu.obj | debug, call graph, high
-void SlotMachineMenu_SetShouldExit()
+// src: XBOX_RETAIL_PDB 0x007c2420 (was COMMUNITY)
+// pdb: SlotMachineMenu::Close | SlotMachineMenu.obj | retail, function body compared, high
+void SlotMachineMenu_Close()
 {
     if (DAT_011da9a4)
     {

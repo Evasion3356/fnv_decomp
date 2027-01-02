@@ -122,7 +122,7 @@ struct FUN_00a712f0
 };
 struct Target2180
 {
-    FUN_00a712f0* BlackJackMenu_SetupCamera();
+    FUN_00a712f0* BlackJackMenu_Create3DCamera();
 };
 extern "C" int __cdecl strncmp_r006056f0(const char*, const char*, unsigned int);
 

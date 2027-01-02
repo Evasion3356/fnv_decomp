@@ -133,13 +133,13 @@ struct FUN_00a712f0
 };
 struct Target2180
 {
-    FUN_00a712f0* BlackJackMenu_SetupCamera();
+    FUN_00a712f0* BlackJackMenu_Create3DCamera();
 };
 // @fnv 0x007c2180
-// src: COMMUNITY 0x007c2180
-// pdb: SlotMachineMenu::Create3DCamera | SlotMachineMenu.obj | debug, object-file gap fill, medium
+// src: XBOX_RETAIL_PDB 0x007c2180 (was COMMUNITY)
+// pdb: SlotMachineMenu::Create3DCamera | SlotMachineMenu.obj | retail, function body compared, high
 // pdb locals: theta, faspectDelta, fr, fHeightByWidth, pcam, port, UpdateData2
-FUN_00a712f0* Target2180::BlackJackMenu_SetupCamera()
+FUN_00a712f0* Target2180::BlackJackMenu_Create3DCamera()
 {
     FUN_00a712f0* camera5 = new FUN_00a712f0;
     Rect2180 rect(0.0f, 1.0f, 1.0f, 0.0f);

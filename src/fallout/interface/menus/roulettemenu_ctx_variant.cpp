@@ -21,7 +21,7 @@
 // against, for verified matches whose own declarations clash with the unit's current types.
 // src/fallout/interface/menus/roulettemenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/roulettemenu.cpp).
 // Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
-int __cdecl RouletteMenu_GetMenuID_();
+int __cdecl RouletteMenu_GetClassStatic();
 extern unsigned int __cdecl GetRandomNumberInRange(int, int);
 struct B006815c0
 {
@@ -702,8 +702,7 @@ struct Slot
 }
 // @fnv 0x007bf390
 // src: XBOX_PDB 0x007bf390
-// pdb: RouletteMenu::RouletteMenu | RouletteMenu.obj | retail, object-file run extension, low
-// pdb note: debug build links it to RouletteMenu::GetBetIndex
+// pdb: RouletteMenu::GetBetIndex | RouletteMenu.obj | retail, function body compared, high
 int RouletteMenu::GetBetIndex()
 {
     int i;
@@ -801,7 +800,7 @@ bool RouletteMenu::SetBet(int aiIndex)
     BSAudio::GetSingleton()->BSAudio_GetSoundHandleByEditorName("GAMERouletteIncreaseBet", 0x121).Play(false);
     if (unk3fe0 >= 13)
         unk3fe0 = 3;
-    while (!IsEyesListBelowThreshold(unk3fe0) && unk3fe4 < 10)
+    while (!IsBetChipHidden(unk3fe0) && unk3fe4 < 10)
     {
         ++unk3fe0;
         if (unk3fe0 >= 13)
